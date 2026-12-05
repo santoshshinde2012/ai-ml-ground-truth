@@ -2188,7 +2188,19 @@
     font-size: 65pt;
   }
   .print-contents {
+    display: block;
+    columns: 2;
+    column-gap: 12mm;
     break-after: page;
+    margin-bottom: 0;
+  }
+  .print-contents h2 {
+    column-span: all;
+  }
+  .print-contents a {
+    display: block;
+    break-inside: avoid;
+    padding-block: 3pt;
   }
   .print-chapter {
     break-before: page;

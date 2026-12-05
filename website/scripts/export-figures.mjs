@@ -1,6 +1,6 @@
 /**
- * Save the print edition's rendered diagrams and plates as self-contained SVG files,
- * so the EPUB carries the same pictures as the web book. Run after the Astro build.
+ * Save the print edition's rendered diagrams as PNGs and plates as self-contained
+ * SVGs, so the EPUB carries the same pictures as the web book. Run after the Astro build.
  * Uses a local headless Chrome; without one, it explains and exits, and the EPUB keeps
  * its text descriptions. Writes .cache/figures/ and .cache/figures/index.json.
  */
@@ -26,8 +26,8 @@ if (!existsSync(path.join(dist, 'print/index.html'))) {
   process.exit(2);
 }
 
-// Runs in the page. Diagrams keep their own <style>; plates take their computed
-// styles as attributes, because the site's stylesheet does not travel with an image.
+// Runs in the page. Plates take their computed styles as attributes because the
+// site's stylesheet does not travel with an image.
 function collectFigures() {
   const properties = [
     'fill',
@@ -50,12 +50,11 @@ function collectFigures() {
       for (const { name } of [...node.attributes])
         if (/^(role|tabindex)$|^aria-|^data-/.test(name)) node.removeAttribute(name);
     clone.removeAttribute('style');
-    // Mermaid defines unused SVG 2 shadow filters; EPUB validation expects SVG 1.1.
+    // EPUB validation expects SVG 1.1, so drop unused SVG 2 shadow filters.
     const markup = clone.outerHTML;
     for (const filter of clone.querySelectorAll('filter'))
       if (filter.querySelector('feDropShadow') && !markup.includes(`url(#${filter.id})`))
         filter.remove();
-    // Mermaid starts each word's text run with a space; stricter renderers drop it.
     for (const text of clone.querySelectorAll('text'))
       text.setAttributeNS('http://www.w3.org/XML/1998/namespace', 'xml:space', 'preserve');
     clone.setAttribute('width', String(Math.round(width)));
@@ -63,10 +62,6 @@ function collectFigures() {
     clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
     return new XMLSerializer().serializeToString(clone);
   };
-  const diagrams = [...document.querySelectorAll('.mermaid[data-diagram]')].flatMap((box) => {
-    const svg = box.querySelector('svg');
-    return svg ? [{ key: box.dataset.diagram, svg: finish(svg, svg.cloneNode(true)) }] : [];
-  });
   const plates = [...document.querySelectorAll('[data-slug] > .chapter-plate')].map((figure) => {
     const svg = figure.querySelector('svg');
     const clone = svg.cloneNode(true);
@@ -90,6 +85,30 @@ function collectFigures() {
       label: svg.getAttribute('aria-label') || '',
       caption: figure.querySelector('figcaption')?.firstChild?.textContent.trim() || '',
       svg: finish(svg, clone),
+    };
+  });
+
+  // Capture the rendered SVG at its natural size, free of the reader's scroll
+  // container and width limits. E-readers then need no Mermaid stylesheet or font.
+  const diagrams = [...document.querySelectorAll('.mermaid[data-diagram]')].map((box) => {
+    const svg = box.querySelector('svg');
+    const { width, height } = svg.viewBox.baseVal;
+    box.style.overflow = 'visible';
+    Object.assign(svg.style, {
+      width: `${width}px`,
+      height: `${height}px`,
+      minWidth: '0',
+      maxWidth: 'none',
+      margin: '0',
+    });
+    const rect = svg.getBoundingClientRect();
+    const x = Math.floor(rect.left + window.scrollX);
+    const y = Math.floor(rect.top + window.scrollY);
+    const clipWidth = Math.ceil(rect.right + window.scrollX) - x;
+    const clipHeight = Math.ceil(rect.bottom + window.scrollY) - y;
+    return {
+      key: box.dataset.diagram,
+      clip: { x, y, width: clipWidth, height: clipHeight, scale: 2 },
     };
   });
   return { diagrams, plates };
@@ -154,15 +173,20 @@ try {
   if (!rendered) throw new Error('Diagrams did not finish rendering within 60 seconds.');
   await evaluate('document.fonts.ready.then(() => true)');
   const figures = await evaluate(`(${collectFigures})()`);
-  socket.close();
 
   await fs.mkdir(output, { recursive: true });
   const index = { diagrams: {}, plates: {} };
-  for (const { key, svg } of figures.diagrams) {
-    const file = `diagram-${key}.svg`;
-    await fs.writeFile(path.join(output, file), svg);
+  for (const { key, clip } of figures.diagrams) {
+    const { data } = await send('Page.captureScreenshot', {
+      format: 'png',
+      clip,
+      captureBeyondViewport: true,
+    });
+    const file = `diagram-${key}.png`;
+    await fs.writeFile(path.join(output, file), Buffer.from(data, 'base64'));
     index.diagrams[key] = file;
   }
+  socket.close();
   for (const { slug, label, caption, svg } of figures.plates) {
     const file = `plate-${slug.replaceAll('/', '-')}.svg`;
     await fs.writeFile(path.join(output, file), svg);
