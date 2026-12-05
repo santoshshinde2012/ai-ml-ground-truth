@@ -91,8 +91,8 @@ point, and the table says how small.
 | Chapter | What the lab provides | Independent work |
 | --- | --- | --- |
 | [Data foundations](../02-data-foundations/README.md) | **Exercised in full:** events with occurrence and availability clocks, point-in-time snapshots, matured outcomes with coverage, manifest checks and a data card | Rebuild the historical features and explain each excluded event |
-| [Core ML](../03-core-machine-learning/README.md) | **Exercised in full:** chronological cohorts, train-only fitting, separate calibration, paired test predictions, a bootstrap interval and a predeclared gate | Add one challenger without opening or tuning on the final test |
-| [Deep learning](../04-deep-learning/README.md) | **Optional extension only.** The lab trains no network; its generated `snapshots.csv` features, labels and fixed cohorts can feed one | Train a small network on the lab's tabular features as a separate experiment; keep the logistic comparator, the split contract and the untouched final test |
+| [Core ML](../03-core-machine-learning/README.md) | **Exercised in full:** chronological cohorts, train-only fitting, separate calibration, paired test predictions, a bootstrap interval and a predeclared gate | Define a challenger before opening the test set or reserve fresh test rows for a later comparison. The checked-in report already reveals the seed-42 test results. |
+| [Deep learning](../04-deep-learning/README.md) | **Optional extension only.** The lab's `snapshots.csv` and labels can feed a network you train yourself | Use development rows to train and select the network. For a new final comparison, freeze both candidates and evaluate them on the same fresh cohort, with new customer IDs and a later decision window. Treat a rerun on the published test as exploratory. |
 | [Language models](../05-language-models/README.md) | **A small bridge:** three fictional policy documents and a judge arithmetic fixture; no model is called | Write retrieval/extraction cases before using an optional model; include unsupported questions |
 | [Production](../06-production/README.md) | **A local rehearsal:** release manifest, checksum refusal and an in-memory idempotent ledger; no service, container, monitoring or deployment | Reproduce a release, tamper with a source, explain the refusal and exercise fallback |
 | [Business ML](../09-business-machine-learning/README.md) | **Worked arithmetic and one simulated experiment:** assumed price response, an oracle risk-versus-value ranking, and a randomised test with a sample-ratio check, intention-to-treat interval and power check | Distinguish predictive evidence, oracle assumptions and randomised outcomes; explain why the experiment is inconclusive |
@@ -100,6 +100,10 @@ point, and the table says how small.
 The lab has no LLM and no neural-network trainer. Its documents and fixtures are a low-cost bridge
 into those chapters' independent exercises. A hosted-model experiment needs its own
 permission, budget, model version and evaluation record.
+
+Changing the simulator seed changes the simulated values while keeping the same customer IDs
+and decision windows. Use it to study variation under the simulator. For a later-cohort check
+in Chapter 4, reserve or collect examples with a new decision window before opening their labels.
 
 ## Read the implementation in this order
 

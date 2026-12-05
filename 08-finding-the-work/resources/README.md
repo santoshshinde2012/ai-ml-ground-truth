@@ -67,17 +67,15 @@ before interpreting a headline. Salary-advertising postings skew more senior tha
 exposure is scored per occupation, and advertised pay is not realised pay. It does not isolate AI's
 causal effect or show entry-level pay in another country.
 
-### [CIRR verified bootcamp outcomes](https://www.cirr.org/schooldata)
+### [How to read a bootcamp outcomes report](https://www.codeplatoon.org/hubfs/2024%20Code%20Platoon%20Annual%20Report.pdf?hsLang=en)
 
-_Council on Integrity in Results Reporting_ &nbsp;·&nbsp; Outcome reports &nbsp;·&nbsp; Free
-&nbsp;·&nbsp; under an hour
+_Code Platoon_ &nbsp;·&nbsp; 2024 provider report &nbsp;·&nbsp; Free &nbsp;·&nbsp; under an hour
 
-Use it to check a specific programme and cohort before you pay for training. Find the complete
-report and check its dates, graduation denominator, employment definition, follow-up window and
-audit status. An old cohort or a placeholder rate cannot back a current placement promise.
-Software-engineering bootcamp outcomes do not directly predict an AI/ML self-study search. A missing
-current report is missing evidence, not proof that every provider fabricates outcomes. One school's
-headline cannot tell you how long every search takes.
+Use this historical report to practise reading a provider’s outcomes. Start with its 2024 snapshot
+and check which programmes and learners the figures cover. Before paying for any programme, ask for
+the current cohort report, the denominator, the employment definition, the follow-up window and any
+independent audit. Results from a programme for military-connected learners describe that cohort.
+Your target role, training route and local job market need their own evidence.
 
 ### [PwC 2026 Global AI Jobs Barometer](https://www.pwc.com/gx/en/issues/artificial-intelligence/job-barometer/2026/2026-global-ai-jobs-barometer-full-report.pdf)
 

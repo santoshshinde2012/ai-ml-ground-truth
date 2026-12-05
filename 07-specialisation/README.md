@@ -4,12 +4,14 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** The shared path ends here. Pick one of three roles: AI Engineer, ML Engineer
-or Data Scientist. Spend about forty hours going deeper and thirty on a capstone matched to that
-role's interviews. One branch done well beats three sampled.
+Look at the project you have built and the kind of work you want to do next. An AI Engineer
+might test where the subscription support assistant gives the wrong policy answer. An ML Engineer
+might check whether churn scores can be rebuilt from source data and served within a latency
+budget. A Data Scientist might estimate what a retention offer changed and write a recommendation
+with its uncertainty. Each capstone asks for different evidence from the same domain.
 
-**Extend the same thread.** Build your capstone on the dataset, model or LLM app from Chapters 2–6,
-not a new tutorial project. One connected story beats three unrelated repos.
+Choose the branch that matches the work you want. Use the data, model or application you already
+know where it fits, so your capstone time goes into answering a deeper question.
 
 **In this chapter:** [AI Engineer](#branch-a--ai-engineer) &nbsp;·&nbsp;
 [ML Engineer](#branch-b--ml-engineer) &nbsp;·&nbsp; [Data Scientist](#branch-c--data-scientist)
@@ -20,9 +22,8 @@ not a new tutorial project. One connected story beats three unrelated repos.
 Plan about 40 hours of depth and 30 on the capstone, and budget the capstone first. It is the point
 of this chapter, so fit the depth work around it.
 
-Do one branch. The shared path you have finished keeps the other two open for later.
-
-You do not need to master every topic below. Think in three levels of depth:
+The table shows which problems to work through in your chosen branch and which topics can wait
+until you have a reason to use them.
 
 | Branch | Build in your capstone | Explain using your results | Recognise, and defer unless needed |
 | --- | --- | --- | --- |
@@ -30,9 +31,9 @@ You do not need to master every topic below. Think in three levels of depth:
 | ML Engineer | One reproducible data/model/serving path with a load test and rollback | Bottlenecks, feature consistency and release artifacts that work together | Distributed training, custom kernels and post-training beyond the chosen project |
 | Data Scientist | One randomised analysis or a well-argued observational design, with uncertainty and a decision memo | Assignment, estimand, missing outcomes, sensitivity and limits | The full catalogue of causal estimators. Choose the design first, then its estimator |
 
-These hours assume the project and environment from earlier chapters. Record your actual time, and
-shrink the capstone if integration or getting data eats the budget. The goal is one finished system,
-not familiarity with every research direction listed.
+These hours assume the project and environment from earlier chapters. Record your actual time.
+If getting data or building an integration takes longer than expected, narrow the question so you
+can finish the capstone and show what your result supports.
 
 [Chapter 8: Finding the work](../08-finding-the-work/README.md) should already be running alongside
 this chapter. If it is not, start it today.
@@ -46,8 +47,8 @@ intervention.
 
 ## What you will be able to do
 
-Go deep on one role, finish a capstone that matches its interviews, and explain in writing why you
-did not sample the other two.
+Finish a capstone that reflects the work you want to do, and explain which choice mattered most,
+what evidence you collected and where the result stops applying.
 
 ## Branch A — AI Engineer
 

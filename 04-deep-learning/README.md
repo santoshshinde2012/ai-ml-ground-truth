@@ -4,14 +4,16 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** Build a tiny autograd engine, learn an explicit PyTorch training loop, debug
-a model that fails to learn, and implement attention. Finish with a trained model, a fair evaluation
-and a measured quality, memory and runtime trade-off. Modern tools speed this up, but you still
-need to understand the data, gradients and evaluation.
+Would a small neural network help with the subscription model from Chapter 3? The tabular model
+gives us something concrete to compare against. Before we decide whether to keep the network, we
+need to know whether training worked, how much memory and time it took, and how the two models
+perform on the same cases.
 
-**Same thread, new skill.** You already know tabular ML from Chapter 3. Here you learn _how neural
-nets learn_ — the machinery behind LLMs. The first build option below keeps your Chapter 3 data,
-split and baseline.
+We’ll start with a tiny autograd engine so you can follow a gradient through one calculation. Then
+you’ll write the PyTorch training loop, debug a run and implement attention. For your own build,
+you can train a challenger on the Chapter 3 features and use fresh evaluation rows to measure
+what the change buys you. If your question suits images or text, the other build options give you
+room to work with those inputs.
 
 **In this chapter:** [Plan](#your-nine-week-plan) &nbsp;·&nbsp; [Learn](#what-to-learn)
 &nbsp;·&nbsp; [Build](#what-to-build) &nbsp;·&nbsp; [Completion](#before-you-move-on) &nbsp;·&nbsp;
@@ -34,7 +36,7 @@ About ten hours a week. Start with Karpathy, or with fast.ai lessons 1–3 if yo
 | 19   | Attention intuition     | Karpathy build-GPT video; type along                                                                                  | Can draw the attention block                                    |
 | 20   | Tokeniser               | Karpathy tokeniser video; byte-level on small corpus                                                                  | Encode/decode round-trip works                                  |
 | 21   | Your model + efficiency | Pick capstone; profile eager training; save and resume a full checkpoint; try one supported precision/compile setting | Config reproduces the run and the bottleneck is measured        |
-| 22   | Ablation + deploy       | Report quality, memory and runtime; include failed runs; finish demo                                                  | Untouched test, checkpoint replay and honest ablation in README |
+| 22   | Ablation + deploy       | Report quality, memory and runtime; include failed runs; finish demo                                                  | Comparison, evidence limits and checkpoint replay in README     |
 
 ---
 
@@ -294,10 +296,14 @@ The ones to begin with:
 **A model you trained yourself,** with an honest ablation — retraining with one component removed
 or swapped at a time, to measure what each one contributes. Pick one:
 
-- **Same thread:** a small network on your Chapter 3 features, in raw PyTorch. Tune on the same
-  training and validation data, then compare once on the same test with your Chapter 3 baseline and
-  boosted tree. Losing to the trees is worth reporting. The
-  [reference lab](../labs/README.md#follow-the-project-through-the-book) sets up the same experiment
+- **Same thread.** Train a small network on your Chapter 3 features in raw PyTorch. Reuse the
+  training and model-selection rows. Freeze the network and the comparison criteria before scoring
+  it alongside the saved baseline and any chosen challenger on the same fresh confirmation rows. Use the
+  cohort you reserved in Chapter 3 or collect new data with the same feature, eligibility and label
+  rules. If you only have the test set whose results you already saw, describe the comparison as
+  exploratory and record what independent evidence you would need. The
+  [reference lab](../labs/README.md#follow-the-project-through-the-book) provides synthetic features
+  and a baseline for practising the comparison.
 - A classifier on 200-plus photos **you took**, in raw PyTorch, deployed as a small demo
 - A character-level language model on a corpus that means something to you, with the modern
   architecture pieces swapped in one at a time
@@ -312,9 +318,10 @@ ablation helped, record how results vary across repeated runs. A seed does not g
 results across releases or devices
 ([PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.14/notes/randomness.html)).
 
-Keep a final test untouched until model selection is done. Include a real ablation, failed runs,
-one diagnosed failure, and a demo with its inference settings recorded. If hosting is unavailable,
-a reproducible local demo is fine, but do not present a screenshot as a live service.
+Run ablations on development data. For an independent performance claim, open the final test after
+you finish model selection. Report what you observed, including a network that loses to the trees,
+and state which data support the comparison. Include failed runs, one diagnosed failure and a demo
+with its inference settings. If hosting is unavailable, provide a reproducible local demo.
 
 The ablation is where most of the value sits. A table showing that one change mattered and three
 were within noise, with wall-clock times alongside, says more about you than a good final number.

@@ -4,20 +4,22 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** You already program. This chapter teaches the data dialect — arrays and
-shapes, dataframes and cleaning judgement, and enough SQL to be trusted with real data. You finish
-by publishing a small, reproducible analysis of a dataset you found yourself, which becomes the
-seed of everything you build later.
+Suppose a subscription team wants to flag accounts at risk of cancelling. A payment may appear in
+today's export with Monday's date even though the system first received it on Thursday. If we are
+recreating Tuesday's decision, that payment has to stay out of Tuesday's features. We need to
+understand how the records were collected before we can decide what to join or clean.
 
-**This dataset carries forward.** Chapter 3 models it. Chapter 5 can use documents in the same
-domain. Keep the domain where you can. Document a needed change, rather than forcing an unsuitable
-dataset to support a claim it cannot answer.
+We will use arrays, dataframes and SQL to turn records like these into a reproducible analysis.
+The reference lab gives you a synthetic subscription history to practise on. For your own
+project, choose data you have permission to use and explain what each row means. Chapter 3 uses the
+prediction target from that analysis. Keep the domain for Chapter 5 if you can find suitable
+documents, and record why if you need to switch.
 
 ## Choose a dataset you can finish
 
 Before investing in cleaning, check five things:
 
-- **Permission:** you may download, analyse and publish the intended examples.
+- **Permission:** you may download and analyse the data. Check publication rights separately.
 - **Grain:** you can say what one row represents and spot duplicates or repeated entities.
 - **Question:** one useful descriptive question and a feasible binary or numeric prediction target.
 - **Clocks:** you know when inputs would be available and when outcomes can be seen. A current
@@ -25,10 +27,10 @@ Before investing in cleaning, check five things:
 - **Size and continuity:** a small sample runs on your machine, and related public documents could
   support the later application.
 
-If choosing stalls, use the [reference lab](../labs/README.md) while looking for your own portfolio
-dataset. It uses synthetic data, so its results show behaviour under stated assumptions. A city
-open-data export, a permitted export of your own data, or a small transaction dataset can work if it
-passes these checks. An ordinary, modest dataset is enough.
+Use the [reference lab](../labs/README.md) for the full practice exercise if you want a defined
+starting point. It uses synthetic data, so its results show behaviour under stated assumptions.
+You can also use a modest dataset of your own, such as a city open-data export, if it passes these
+checks.
 
 **Set aside the test set before you explore outcomes.** As soon as you know what you want to
 predict, write down the prediction time and time or group split, and set aside the final
@@ -45,15 +47,15 @@ it. Splitting afterwards does not undo what you have seen. Chapter 3 reviews thi
 
 ## Your five-week plan
 
-About ten hours a week. Each week ends with something on GitHub.
+About ten hours a week. Each week ends with a result you can commit and reproduce.
 
 | Week | Focus         | Do this                                                                                               | Done when                                            |
 | ---- | ------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
 | 1    | Setup + NumPy | Reuse the uv project, shortlist your dataset, learn NumPy basics, start Essence of Linear Algebra     | `arr.shape` and broadcasting exercises work          |
 | 2    | pandas        | McKinney ch 4–8, 10 or pandas Getting Started. Write 3 cleaning functions with tests                  | Functions in `src/` and tests in `tests/` pass       |
 | 3    | SQL           | SQLBolt basics, selected ThoughtSpot window and join lessons, then DuckDB on your CSV                 | Top-N-per-group query and join-cardinality check run |
-| 4    | Your dataset  | Confirm data **you** sourced. Write a schema/source manifest and cleaning decision log                | Eight+ meaningful checks pass. Log has 3+ decisions  |
-| 5    | Publish       | README with question, answer and limitation. Charts that answer questions. A locked fresh-process run | A stranger can clone and reproduce it                |
+| 4    | Project data  | Confirm your lab or self-sourced data. Write a source manifest and cleaning decision log              | Eight+ meaningful checks pass. Log has 3+ decisions  |
+| 5    | Reproduce     | README with question, answer and limitation. Charts that answer questions. A locked fresh-process run | Someone with access can clone and reproduce it       |
 
 New words in this chapter, such as array, broadcasting, dataframe and point-in-time, are explained
 where they first appear below and collected in
@@ -76,15 +78,16 @@ for discovery and assertions. Start the linear-algebra videos with chapters 1–
 
 ## What you will be able to do
 
-Take a messy dataset you found yourself and turn it into a published, reproducible analysis that a
-stranger can run with one command.
+Turn a messy dataset into a reproducible analysis that someone with access to the inputs can run
+with one command.
 
 ## What to learn
 
 ### Worked lesson: the event happened, but you did not know it
 
-Suppose you predict at the start of 3 January, using the previous seven days. These invented
-transactions separate when an event happened from when the service received it:
+Suppose the subscription team scores an account at the start of 3 January and wants its payment
+total over the previous seven days. These invented transactions show when the payments happened
+and when the service received them.
 
 | Amount | Event time | Available at | Available for this prediction? |
 | --- | --- | --- | --- |
@@ -299,7 +302,9 @@ more sense afterwards.
 
 ## What to build
 
-**A published data product.** A public repository containing:
+**A reproducible analysis.** Keep your work in a repository. If you can analyse the data but cannot
+share it, keep the work private and use a separate public or synthetic example for your portfolio.
+Include the following in the project.
 
 - A README stating the question in one sentence, the answer in one sentence, and the limitation in
   one sentence
@@ -320,18 +325,17 @@ must read the documented inputs and rebuild the cleaned output, summary results 
 without notebook state. Run `uv run --locked pytest` separately. Passing tests alone do not
 reproduce the analysis.
 
-Choose a dataset that **you found yourself**: a city open-data portal, a government export, a niche
-marketplace, or your own data exported from a service you use. Before Week 4, pick an outcome you
-could later predict, such as a delay, a price or a category, and the inputs available at
-prediction time. [Chapter 3](../03-core-machine-learning/README.md) will ask you to model
-it. In the handoff, state the prediction time, row/group key, reserved holdout and a workable split.
+Before Week 4, pick an outcome you could later predict, such as a cancellation, a delivery delay
+or a dispute outcome, and identify the inputs available at prediction time.
+[Chapter 3](../03-core-machine-learning/README.md) will ask you to model it. In the handoff,
+state the prediction time, row/group key, reserved holdout and a workable split.
 If the dataset cannot support a supervised question, change the dataset and write down why. Avoid
 inventing labels or using the outcome as an input.
 
 ## Before you move on
 
-- A stranger can install the locked environment, run the tests and regenerate your analysis with the
-  documented command.
+- A reader with access can install the locked environment, run the tests and regenerate your
+  analysis with the documented command.
 - You can defend two cleaning decisions against "why not just drop those rows?"
 - You can write and explain a top-N-per-group query, checking ties and duplicate keys on a fixture.
   Documentation is allowed.

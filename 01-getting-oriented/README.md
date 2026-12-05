@@ -4,9 +4,14 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** Choose a target role, a weekly time budget and a working Python environment.
-Start on your own CPU or a free notebook service. You finish with a repository another person can
-run, and no hardware to buy.
+Start by comparing two roles you would actually apply for. One vacancy might ask you to evaluate a
+document assistant, while another asks you to keep its training data and serving pipeline reliable.
+The job titles may look similar, but the work tells you which skills to practise first. Pick one
+target and decide how many hours you can give it each week.
+
+Then set up the Python project you will use in Chapter 2. A CPU is enough for this week. By the
+end, you should be able to take a fresh clone, install from the lockfile and run the same import
+check you ran on your own machine.
 
 **In this chapter:** [Plan](#your-week-0-plan) &nbsp;·&nbsp; [Learn](#what-to-learn) &nbsp;·&nbsp;
 [Build](#what-to-build) &nbsp;·&nbsp; [Completion](#before-you-move-on) &nbsp;·&nbsp;
@@ -21,9 +26,9 @@ About eight hours. Do the days in order, and finish every step that ends in a co
 | Day | Hours | Do this                                                                                                                                                                          | Done when                                                                           |
 | --- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | 1   | 2     | Read "Pick one target role" below. Write your choice, one non-salary reason and a weekly study budget in README.                                                                 | Role, weekly hours and study sessions are written down                              |
-| 2   | 2     | Run the uv commands below. Commit the project and push to a repo.                                                                                                                | Fresh clone passes the locked install and import check below                        |
+| 2   | 2     | Run the uv commands below and commit the project. Check a fresh clone from a local or hosted repository.                                                                        | Fresh clone passes the locked install and import check below                        |
 | 3   | 1     | Create `LOG.md`. Add today's line (see What to build).                                                                                                                           | First log entry exists                                                              |
-| 4   | 1     | Open Google Colab. Run `import pandas as pd; print(pd.__version__)`. Try switching to a GPU runtime.                                                                             | Notebook runs; CPU is fine today                                                    |
+| 4   | 1     | Open JupyterLab locally or use a hosted notebook. Run `import pandas as pd; print(pd.__version__)`.                                                                            | Notebook runs on CPU                                                                |
 | 5   | 2     | Read Eugene Yan's interview article (linked in Resources) and note the two skills in bold. Check five current job descriptions in your target market and skim the compute table. | Role choice matches real requirements. You have a CPU plan and an optional GPU plan |
 
 ---
@@ -93,7 +98,7 @@ current documentation.
 
   ```bash
   uv python install 3.14
-  uv init --python 3.14 my-learning-repo
+  uv init --package --python 3.14 my-learning-repo
   cd my-learning-repo
   uv add pandas numpy jupyterlab
   ```
@@ -112,9 +117,10 @@ current documentation.
   [locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/). A lock does not pin your
   data, GPU driver or every hardware-dependent result.
 
-  Two details trip people up. Since uv 0.12, `uv init` creates a small package under `src/`, which
-  suits the tested cleaning functions you write in Chapter 2. Add `--no-package` if you want the
-  older single-file layout. For the Python version, pick the newest one that PyTorch, the
+  The `--package` option creates a small package under `src/`, where Chapter 2 puts its tested
+  cleaning functions. This is also the default in uv 0.12 and newer. See
+  [uv's project creation guide](https://docs.astral.sh/uv/concepts/projects/init/). For the Python
+  version, pick the newest one that PyTorch, the
   deep-learning library you meet in Chapter 4, has ready-built packages for. In September 2026 that
   is 3.14, as the official
   [PyTorch installation guide](https://pytorch.org/get-started/locally/) shows. If a needed library
@@ -174,8 +180,9 @@ The ones to begin with:
 
 ## What to build
 
-Create your learning repository, add a `LOG.md`, make your first commit, and push it. Public is
-better, even this early. One line per session is enough:
+Create your learning repository, add a `LOG.md` and make your first commit. You can keep the
+repository local, use a private remote or publish it when there is something you can share. One
+line per session is enough:
 
 ```markdown
 2026-10-09 · 2h · Created repo with uv; CPU notebook runs · Broke: selected wrong kernel

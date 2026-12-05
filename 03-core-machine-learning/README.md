@@ -4,13 +4,18 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** This chapter teaches you to train a model carefully. Split the data so the
-score means something, pick a metric tied to a real cost, compare against a simple baseline, and
-explain the result. The same habits carry straight into evaluating language models later. You
-finish with a model served behind an API.
+Suppose a subscription support lead wants to know which active accounts are likely to leave in
+the next 30 days. Before we choose a model, we need to know which inputs the system has at
+scoring time and what the team would do with the score. A corrected billing record can help
+explain a cancellation later. To include the correction in a historical replay, check that it was
+available at the scoring cutoff.
 
-**Use your Chapter 2 dataset.** Same repo or a fork — the story should connect. Review the holdout
-you set aside when choosing what to predict, and keep it fixed after seeing outcomes.
+Bring your question, data contract and reserved split from [Chapter 2](../02-data-foundations/README.md).
+We’ll compare a simple baseline and a few candidates on the same rows, choose metrics and a
+decision rule for the problem, and check the frozen result before serving it through an API. The
+score can help the support lead plan a review queue. In
+[Chapter 9](../09-business-machine-learning/README.md), you’ll design a separate experiment to
+measure whether a retention offer helps.
 
 **In this chapter:** [Plan](#your-eight-week-plan) &nbsp;·&nbsp; [Learn](#what-to-learn)
 &nbsp;·&nbsp; [Build](#what-to-build) &nbsp;·&nbsp; [Completion](#before-you-move-on) &nbsp;·&nbsp;
@@ -25,7 +30,7 @@ About ten hours a week. Follow the rows in order, including the baseline and the
 | Week | Focus                   | Do this                                                                                                  | Done when                                                    |
 | ---- | ----------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | 6    | Problem + split         | Recheck the target and reserved split (random / time / group). Justify it before fitting                | README records the split and earlier exploration             |
-| 7    | Baseline + leakage      | Prior-probability baseline (`DummyClassifier`). Leak preprocessing on purpose, then fix it with Pipeline | Before/after scores in README                                |
+| 7    | Baseline + leakage      | Prior-probability baseline (`DummyClassifier`). Reproduce and fix a leak on development data              | Before/after development scores in README                    |
 | 8    | Logistic regression     | ISL or scikit-learn MOOC. Pick a metric tied to cost                                                     | Beats the baseline, or explains why to keep the baseline     |
 | 9    | Trees                   | Random forest + one boosted tree. SHAP on one wrong prediction                                           | Quality, calibration, runtime/memory and latency compared    |
 | 10   | Calibration + threshold | Reliability plot on held-out data. Tune the decision on validation costs                                 | Can explain probability and threshold separately             |
@@ -156,6 +161,12 @@ use carefully designed out-of-fold estimates. Refitting a model can change its c
 evaluate the exact model and calibrator you will serve. Early stopping, feature selection,
 resampling and hyperparameter tuning all belong inside the training procedure. Open the final test
 only after the choices are frozen.
+
+If you plan to compare another model in Chapter 4, reserve a separate confirmation set before
+exploring its outcomes. For a temporal task, use a later cohort that meets the same eligibility and
+label maturity rules. Where you cannot spare the rows, arrange to collect new data or plan to make an
+exploratory comparison. The test you open in this chapter is still valid evidence for its frozen
+models, but you now know the result and cannot use it as a fresh confirmation set for the next one.
 
 Label maturity and observation are separate checks. A 30-day window can end with the source record
 missing. Keep that out of the negatives, and avoid quietly scoring only the matched outcomes. Report
@@ -406,7 +417,8 @@ complete the loop:
 4. A metric tied to a stated cost, reported with confidence intervals
 5. A classification threshold or regression decision rule taken from the stated costs and
    constraints
-6. SHAP explanations, including a misclassified case or a large-error regression case
+6. SHAP explanations, including a misclassified case or a large-error regression case from
+   development data
 7. A FastAPI endpoint with schema validation, and tests for both code and data
 8. A reliability plot or regression error analysis, an untouched test comparison, and documented
    label maturity, outcome coverage and calibration/decision-selection splits
@@ -432,20 +444,22 @@ Follow the official [request-body](https://fastapi.tiangolo.com/tutorial/body/) 
 [testing](https://fastapi.tiangolo.com/tutorial/testing/) guides. In a fresh process, test a valid
 request against the saved bundle's prediction, including the probability or numeric prediction,
 model version and chosen decision rule. Also test a malformed request and your chosen handling of
-missing/unknown inputs. Load a Python model artifact with the training environment's dependency
-versions. Loading across scikit-learn versions is unsupported, as the
-[persistence guide](https://scikit-learn.org/stable/model_persistence.html) explains. Document
+missing/unknown inputs. Load only the artifact built by your trusted training pipeline, using the
+training environment's dependency versions. Loading across scikit-learn versions is unsupported, as
+the [persistence guide](https://scikit-learn.org/stable/model_persistence.html) explains. Document
 measured latency, memory and CPU fallback. Chapter 6 covers production operations.
 
-**The Week 7 leakage exercise:** fit preprocessing on the full dataset on purpose and record the
-score. Then move the fitting inside a `Pipeline` and repeat on the same split. Report the real
-difference, even if it is small, since this leak does not always change the score much.
-Availability-time and group errors need their own data or split fixes. A pipeline fixes this kind
-of leakage, not every kind.
+**The Week 7 leakage exercise.** Use a training and validation split within development data. First
+fit preprocessing on both sides of that split, then fit it inside a `Pipeline` on the training side
+only. Score the same validation rows both times and report what changed, even if the difference is
+small. All reserved evaluation rows stay out of this exercise. Availability-time and group errors
+need their own fixes in the feature query or split.
 
-**Handoff to Chapter 4.** Commit the split definition, feature pipeline and every model's results.
-[Chapter 4](../04-deep-learning/README.md) can train a small network on these same features and
-compare it with these numbers on the same rows. Keep the split fixed and the test untouched.
+**Handoff to Chapters 4 and 6.** Save the split definition, feature pipeline, frozen baseline and
+candidate artifacts, metric definitions and evaluation report. [Chapter 4](../04-deep-learning/README.md)
+can use the same development rows and score the frozen Chapter 3 models alongside the new network
+on a shared, fresh confirmation set. [Chapter 6](../06-production/README.md) takes the tested bundle
+and endpoint, with their data provenance and prediction tests, into a release.
 
 ## Before you move on
 

@@ -4,13 +4,19 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** Your Chapter 5 product becomes a system: containerised, tested on every push,
-deployed, watched, and cheap enough to defend in a budget conversation. Little here is glamorous,
-but it separates a demo from something a team would trust.
+What should a support agent see when the model provider times out in the middle of a refund
+lookup? The source document may still be available, so the application can give the agent an
+approved way to find it. Make the fallback part of the release and rehearse it with the provider
+unavailable. Then check what the agent sees, how long it takes and what your monitoring records.
 
-**From this week, [Chapter 8: Finding the work](../08-finding-the-work/README.md) runs alongside
-this chapter and the next.** Open it now. The search it describes takes longer to pay off than
-anything left to build.
+We’ll deploy the document application from Chapter 5 alongside the prediction service or batch
+job from Chapter 3. Both need a way to identify the running release, detect failure and recover.
+The documents have access rules and the predictions have data freshness rules. Those differences
+help you decide what to test and when to alert.
+
+Start [Chapter 8: Finding the work](../08-finding-the-work/README.md) this week and fit it
+alongside Chapters 6 and 7. Use the search to see which of your projects and decisions will be
+most useful to discuss with employers.
 
 **In this chapter:** [Plan](#your-five-week-plan) &nbsp;·&nbsp; [Learn](#what-to-learn)
 &nbsp;·&nbsp; [Build](#what-to-build) &nbsp;·&nbsp; [Completion](#before-you-move-on) &nbsp;·&nbsp;
@@ -20,11 +26,12 @@ anything left to build.
 
 ## Your five-week plan
 
-About eleven hours a week. You are **finishing** the Chapter 5 app, not starting a new one. Bring
-the [Chapter 3](../03-core-machine-learning/README.md) model along. Its saved bundle and API go
-through the same container build, CI, release manifest, monitoring and rollback in these weeks. The
-retraining, decision-tracing and stale-feature checks at the end of the chapter use that classical
-model. If nothing needs a live decision, a scheduled batch-scoring job can replace its API.
+About eleven hours a week. Begin with the Chapter 5 app, its regression command, release
+evaluation and cost table, plus the [Chapter 3](../03-core-machine-learning/README.md) model's
+saved bundle and API tests. Put them through the same release steps so you can check each
+change against the evidence you already have. Use the classical model for retraining,
+decision tracing and stale-feature checks. A scheduled batch job works when the team acts on
+scores at a fixed time.
 
 | Week | Focus           | Do this                                                                      | Done when                                                          |
 | ---- | --------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------ |

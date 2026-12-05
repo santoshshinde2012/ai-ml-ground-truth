@@ -3,17 +3,20 @@
 **About 25 hours for the learning project.** &nbsp;·&nbsp; [Chapter 9](README.md) &nbsp;·&nbsp;
 [Index](../README.md) &nbsp;·&nbsp; [Resources](resources/README.md)
 
-**The short version.** Start with eligibility rules and a measurable baseline. For a small offer
-catalogue and customer data in tables, compare logistic regression with CatBoost or LightGBM. When
-the offer costs money or changes how customers behave, learn **incremental contribution profit
-against a no-offer control** from randomised assignments: the extra profit compared with sending
-nothing. For a large catalogue, use retrieval and ranking. Consider contextual bandits only once you
-can log action probabilities and measure outcomes reliably. These solve different problems, and no
-model is best for all.
+Suppose a retailer sends a coupon to the shoppers most likely to redeem it. A shopper who was
+already going to buy may rank near the top. The redemption looks like a success in a campaign
+report, even if the coupon only reduced the margin on a purchase that would have happened anyway.
 
-You finish with a decision service, a reproducible evaluation and an experiment plan, which a
-learning project can prepare in about 25 hours. A properly powered experiment and its full outcome
-window take extra calendar time.
+For a small offer set, define eligibility and start with the current policy and a no-offer
+comparison. Logistic regression and one boosted tree, such as CatBoost or LightGBM, can compare
+response predictions. To choose whether to send an incentive, use randomised assignments to
+estimate how much net contribution the offer adds against no offer. If the task is finding
+relevant products in a large catalogue, retrieval and ranking are a better starting point.
+Consider contextual bandits once you can log action probabilities and measure outcomes reliably.
+
+The learning project ends with a decision service, reproducible evaluation and an experiment
+plan. Running the experiment takes additional calendar time to reach its planned sample size and
+observe the outcomes.
 
 **In this guide:** [Decision contract](#1-decide-what-offer-means) ·
 [Data](#3-build-the-data-around-decision-opportunities) ·

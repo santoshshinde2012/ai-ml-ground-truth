@@ -3,16 +3,20 @@
 **About 25 hours for the learning project.** &nbsp;·&nbsp; [Chapter 9](README.md) &nbsp;·&nbsp;
 [Index](../README.md) &nbsp;·&nbsp; [Resources](resources/README.md)
 
-**The short version.** Start with a documented churn definition, historical customer snapshots, a
-time-based backtest and logistic regression. My suggested first serious challenger is **CatBoost for
-mixed categorical customer data**, or **LightGBM when its training and serving profile suits the
-workload**. Calibrate the chosen classifier on a later, untouched cohort. Use **survival analysis**
-when follow-up is incomplete or the business needs several time horizons. To choose actions, use
-**randomised retention experiments and uplift modelling**. A model that predicts who will leave
-cannot, on its own, tell you who a discount will save.
+On Monday morning, a subscription team has time to contact only a small share of its customers.
+It asks for the accounts most likely to leave. That makes sense if the team is estimating how many
+renewals it will lose. If it wants to decide whom to offer a discount, we need to estimate how the
+offer changes renewal rates for different groups and what each additional renewal is worth.
 
-These are starting recommendations, not one model that always wins. Choose the simplest candidate
-that improves the operational metric across future cohorts and that your team can maintain. Read
+Start by defining when service ends and building a point-in-time table. Fit logistic regression
+and see how it ranks accounts on a later cohort. I would try CatBoost next when the customer table
+has many categorical fields, or LightGBM when its training and serving profile fits your workload.
+Calibrate the chosen model on separate, representative data. Survival analysis gives you another
+route when follow-up ends at different times or the team needs risks over several horizons.
+
+A randomised retention experiment can tell you whether contact changes renewals and whether the
+benefit pays for the intervention. The guide develops both the risk model and the experiment so
+you can see what each one contributes to the queue. Read
 [Chapter 3](../03-core-machine-learning/README.md) before training and
 [Chapter 6](../06-production/README.md) before connecting the result to a customer workflow.
 

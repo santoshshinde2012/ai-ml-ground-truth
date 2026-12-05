@@ -22,9 +22,9 @@ path. You can write your first baseline before finishing any mathematics textboo
 
 ## Your next useful hour
 
-Create a repository and a learning log. Write one sentence naming a person, a decision and the data
-that might help: “A support lead wants to spot tickets that need escalating, using information
-available when the ticket arrives.” Then follow
+Create a repository and a learning log. Write one sentence that names a person, a decision and the
+data that could help. For example, a subscription support lead wants to prioritise accounts for
+review using only the information available when the weekly queue is built. Then follow
 [orientation week](../01-getting-oriented/README.md#your-week-0-plan).
 
 Choose one role to explore while keeping up the shared foundations. The role branches in
@@ -47,15 +47,16 @@ someone who already develops software, not measured completion times.
 
 ## Two ways to work on the same path
 
-The [reference lab](../labs/README.md) gives you synthetic data, reproducible commands, filled-in
-reports and deliberate failures. Run it locally with Python. Its results illustrate its stated
-assumptions, not real commercial impact.
+The [reference lab](../labs/README.md) gives you synthetic subscription data, reproducible
+commands, filled-in reports and deliberate failures. Run it locally with Python to practise data
+preparation and model evaluation. Use its policy documents and reports as starting points for
+the application work. Its results belong to the simulation.
 
 Your **own project** uses data you found and are allowed to use. Start with the dataset checklist in
-Chapter 2. As soon as you know what you want to predict, set aside a test set, before you look at
-the outcomes or fit any preprocessing, and leave it alone until the end. If your data cannot support
-the next claim, make the claim smaller or find better data. The reference lab is always there for
-practice.
+Chapter 2. Once you have defined what to predict, reserve the test set before you inspect outcomes
+or fit any preprocessing. Open it after you have frozen the models, metric and decision rule for
+that comparison. If you plan to develop another model after reading those results, reserve a later
+cohort for the next comparison. You can use the lab when your own data is unavailable.
 
 ## A useful completion standard
 

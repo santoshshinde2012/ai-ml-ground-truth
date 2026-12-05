@@ -4,10 +4,15 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** The search is a process you run, not a verdict on you. Present three deep
-projects well, practise your interview stories out loud, track your numbers, and use the doors that
-are actually open. This chapter runs alongside the last two, because a search can take months and
-starting early shows you what the market wants.
+Open two vacancies you would apply for and look for a decision the team expects you to make. A
+posting that asks you to evaluate an assistant gives you a reason to show the cases where yours
+failed and how you checked the fix. A role that expects you to own a model in production gives
+you a reason to show a rollback rehearsal and the numbers from a load test. Both are easier to
+discuss when you have the evidence in front of you.
+
+Start this while you work through Chapter 6. You will have time to use what you learn from postings
+and interviews to improve your portfolio and choose a capstone. Keep a record of what you applied
+for and how each stage went so you can decide where more practice would help.
 
 **In this chapter:** [First month](#your-first-month-alongside-chapters-67) &nbsp;·&nbsp;
 [Portfolio](#presenting-your-work) &nbsp;·&nbsp; [Interviews](#the-interview-loop) &nbsp;·&nbsp;
@@ -113,12 +118,16 @@ save the business \$200k a year." What would a reviewer object to, and how would
 <summary>Hint and explained answer</summary>
 
 Ask what the baseline is and what links a prediction to money. If 6% of customers churn, predicting
-that nobody leaves is also 94% accurate, so the number says nothing on its own. The savings figure
-needs a retention effect, which a churn classifier does not estimate. A checkable version names the
-baseline, the held-out cohort and its size, a decision metric with an interval, and the evidence
-level: "On a later cohort of 2,000 customers (6% churned), precision among the 100 we can contact
-was 0.31 against 0.18 for a recency rule, with a paired bootstrap interval for the difference.
-Retrospective evidence only. Savings need the proposed randomised retention test."
+that nobody leaves is also 94% accurate. The savings figure needs evidence that contacting
+customers changes what they do. Here is a hypothetical start for the rewrite.
+
+> On a later cohort of 2,000 customers, 120 churned. The model found 31 of them among the 100
+> accounts it ranked for review. A recency rule found 18 at the same capacity. These results come
+> from historical records. Estimating savings would require a retention experiment.
+
+To judge whether the ranking improvement would hold in a new cohort, report uncertainty from the
+paired account-level results. The two counts alone do not show how many customers both policies
+found or how the difference varies across cohorts.
 
 </details>
 

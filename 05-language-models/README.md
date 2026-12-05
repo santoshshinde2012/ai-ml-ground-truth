@@ -4,14 +4,20 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** Treat a language model as a dependency: control its context, retrieve the
-right facts, constrain its actions, and measure whether it works. Finish with a small application,
-an independent release evaluation, measured operating costs, and a user who is not you.
+A support agent needs to check whether the current policy allows a refund. The answer has to
+come from a policy the agent can access, and it has to be easy to check. If the policy leaves the
+case open, the application needs a way to hand the question back to the agent.
 
-**Same thread.** Build on documents from your Chapter 2 domain: if you modelled parking-ticket
-disputes, extract fields from the appeals. If the domain has no suitable documents, use API
-docs from work or your exported notes, and record that change. The eval discipline is the same as
-in Chapter 3, applied to text.
+Start with one task like this in your Chapter 2 domain. Give the model a complete, relevant
+document when the input is small. Add retrieval when the application needs to find the right
+document among many. Before choosing what to optimise, write cases for both supported and
+unsupported requests. By the end, you’ll have a small application, an independent release
+evaluation, measured operating costs and feedback from another user.
+
+Use public, synthetic or explicitly authorised documents. Permission needs to cover each place
+the content goes, including a hosted model or embedding API, any saved trace and a shared demo.
+The [reference lab](../labs/README.md#follow-the-project-through-the-book) includes fictional
+policies you can use if you need a shareable corpus.
 
 **In this chapter:** [Plan](#your-ten-week-overview) &nbsp;·&nbsp; [Learn](#what-to-learn)
 &nbsp;·&nbsp; [Product sprint](#your-first-ai-product-a-two-week-plan) &nbsp;·&nbsp;
@@ -23,14 +29,14 @@ in Chapter 3, applied to text.
 
 Weeks 23–32, about ten hours a week. Read selected lessons rather than every resource. Weeks 27–28
 set aside about 20 hours for the **two-week product sprint**. Its days are work sessions, not
-fourteen full working days. Reuse the cases, pipeline and deployment from weeks 23-26.
+fourteen full working days. Reuse the cases and pipeline from weeks 23–26.
 
 | Week  | Focus                | Do this                                                                         | Done when                                                            |
 | ----- | -------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 23    | Model as dependency  | Selected API lessons; one call with structured output and logging               | Model/version, prompt ID, usage, errors and latency recorded         |
-| 24    | Context + tools      | One read-only tool; compare context variants; test malformed arguments          | Tool schema and application permission checks in a trace             |
-| 25    | Retrieval            | Label 20 query families; compare keyword, dense and one hybrid/reranked variant | Relevant-source recall and latency reported                          |
-| 26    | Eval workflow        | 50 cases; separate development/release families; read 30 development traces     | Failure modes and release criteria written down                      |
+| 23    | Model as dependency  | Make one structured API call. Write initial development cases and reserve separate release families | Usage, errors, latency, model and prompt version recorded. Release cases sealed |
+| 24    | Context + tools      | Test one read-only tool and compare context variants on development cases       | Malformed inputs and permission checks appear in a trace             |
+| 25    | Retrieval            | Label 20 development query families. Compare keyword, dense and one hybrid/reranked variant | Relevant-source recall and latency reported                          |
+| 26    | Eval workflow        | Expand the development set to reach about 50 total cases. Read 30 development traces | Failure modes and release criteria written down                      |
 | 27–28 | **Two-week product** | Follow the session plan below                                                   | Usable URL + quality/cost report + known failures                    |
 | 29    | Agents vs workflows  | Build a bounded loop or explicit workflow; test recovery                        | Deadline, step limit, permissions and retry behaviour demonstrated   |
 | 30    | MCP or cost          | Current MCP revision **or** measured caching/routing comparison                 | Compatible versions or a quality-preserving cost result              |
@@ -449,7 +455,7 @@ weeks 29–31.
 | Day | What you do                                                                                    | What exists at the end                                              |
 | --- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
 | 1   | Name the person and the task. Write the README first: problem, user, success metric, non-goals | A scoped problem                                                    |
-| 2   | Review the 30–50 cases already collected; split independent families                           | Development cases + reserved release cases; grading assets isolated |
+| 2   | Review the development cases. Verify family boundaries and keep the release cases sealed      | Split recorded; release cases and expected answers isolated        |
 | 3   | The roughest possible end-to-end path: hardcoded input, one call, printed output               | You have hit every part of the pipeline once                        |
 | 4   | Assertions on development cases; record versions and settings                                  | Quality and cost baseline                                           |
 | 5   | If sources are needed, ingest/index with source IDs and access metadata                        | Small retrieval path; otherwise improve input validation            |
@@ -484,9 +490,10 @@ These controls apply now, before the later hardening chapter.
 | Request bounds, safe fallback and a measured cost table | Structured monitoring, alerts and a rehearsed rollback |
 | Independent release cases | Versioned release process and outcome-feedback loop |
 
-[Chapter 6](../06-production/README.md) takes this exact application as its starting point. Its
-container and CI work is not needed to complete Chapter 5. Check current hosting eligibility and
-charges before choosing a route.
+Bring the application, regression command, release evaluation, versioned settings and cost
+table into [Chapter 6](../06-production/README.md). You’ll use the existing regression command
+in CI and test the same application under load and during a failure. Check current hosting
+eligibility and charges before choosing a route.
 [Hugging Face Spaces](https://huggingface.co/docs/hub/spaces-overview) still offers free Static
 Spaces. Creating Gradio or Docker Spaces has account-plan requirements, with some ZeroGPU
 exceptions. Free CPU hardware and permission to create a Space are separate questions.
