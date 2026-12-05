@@ -1,9 +1,9 @@
 # Resources — Chapter 8: Finding the work
 
 Everything referenced in [the chapter](../README.md), grouped by how central it is, with a short
-note on what each one is for. Sources reviewed for the October 2026 revision. Hiring surveys,
-job-posting analyses and compensation submissions cover different populations, and none predicts an
-individual outcome. Check current postings and local pay before acting on an old figure.
+note on what each one is for. The hiring evidence includes reports through November 2026. Hiring
+surveys, postings, payroll records and compensation submissions cover different populations.
+Compare them with current postings and local pay for the role you want.
 
 **Browse:** [Start here](#start-here) &nbsp;·&nbsp; [Optional depth](#optional-depth) &nbsp;·&nbsp;
 [Keep for reference](#keep-for-reference)
@@ -54,6 +54,39 @@ study. A benchmark gain, funding announcement or revenue forecast does not show 
 staff. The site root rolls forward, so record the edition and slide number when citing a finding.
 
 ## Optional depth
+
+### [LinkedIn AI Labor Market Update, November 2026](https://delivery-p143253-e1476319.adobeaemcloud.com/adobe/assets/urn:aaid:aem:81f9d6ec-0f61-4559-bfca-1e9e05e2d374/original/as/AI%20Labour%20Market%20Update%20-%20November%202026%201.pdf)
+
+_Rosie Hood, LinkedIn Economic Research_ &nbsp;·&nbsp; Platform data &nbsp;·&nbsp; Free
+&nbsp;·&nbsp; 30 minutes
+
+Read the country and role breakdowns for July–September, followed by the method for inferring
+starts from members' reported job changes. The US figures for AI Engineer and ML Engineer titles
+went in different directions at entry level. Title changes and platform coverage matter when you
+compare them. India and the US also differed in how entry-level hiring moved relative to overall
+hiring. Use the figures to decide which local roles to inspect more closely.
+
+### [AI-Assisted Programming and Labor Demand](https://arxiv.org/abs/2611.31083v1)
+
+_Lindsey Raymond and Eleanor Wiske Dillon_ &nbsp;·&nbsp; Preprint, 23 November 2026
+&nbsp;·&nbsp; Free &nbsp;·&nbsp; introduction and identification design
+
+The authors use procurement review timing to estimate the effect of GitHub Copilot uptake at
+multinational firms. Their one-year estimate concerns firms whose adoption responded to the review
+timing. Lower technical hiring, especially into code-intensive junior roles, came without a
+detected change in technical headcount or separations over the study horizon. Check whether review
+timing might affect hiring through another route before accepting the causal interpretation.
+
+### [Stanford AI Economic Indicators, November 2026](https://digitaleconomy.stanford.edu/app/uploads/2026/11/AIEI_MU_Nov26.pdf)
+
+_Stanford Digital Economy Lab and HAI_ &nbsp;·&nbsp; Monthly payroll analysis, data through October
+2026 &nbsp;·&nbsp; Free &nbsp;·&nbsp; 30 minutes
+
+This brief follows employment in a sample of firms using ADP services. It shows a year-over-year
+decline among workers aged 22–25 in the two most AI-exposed occupation groups. The exposure score
+describes the tasks AI could apply to, and the payroll sample describes employment. Use the
+[dashboard](https://digitaleconomy.stanford.edu/project/indicators/) to update the snapshot and
+keep it separate from a study of actual adoption or counts of job openings.
 
 ### [AI Exposure Isn't Squeezing Advertised Pay in the US — It's Boosting It](https://hiringlab.indeed.com/2026/09/17/ai-exposure-isnt-squeezing-advertised-pay-in-the-us-its-boosting-it/)
 

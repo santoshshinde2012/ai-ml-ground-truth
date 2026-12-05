@@ -202,6 +202,21 @@ product integration, retrieval, modelling, infrastructure or research.
 | LLM application engineering           | Chapter 5 held-out evaluation, failure analysis and access controls  | Explain retrieval, tool reliability and cost/quality tradeoffs       |
 | ML platform or backend engineering    | Chapter 6 release, monitoring and rollback exercise                  | Explain compatibility, freshness, retries and operational ownership  |
 
+When a hiring headline seems to contradict what you see, check what it counts. In November 2026,
+Indeed reported more US software development postings than a year earlier. LinkedIn's report on
+July–September tracked hiring from member profiles. US entry-level hiring rose for AI Engineer
+titles and fell for ML Engineer titles. In India, overall entry-level hiring fell more than hiring
+across all levels. These figures cover different roles, periods and populations.
+[Indeed’s November snapshot](https://hiringlab.indeed.com/2026/11/24/us-labor-market-snapshot-november-2026/) ·
+[LinkedIn’s November labour market update](resources/README.md#linkedin-ai-labor-market-update-november-2026)
+
+A November study used firms' software procurement cycles to estimate the effect of GitHub Copilot
+adoption. It found slower technical hiring among the firms whose adoption was brought forward by
+those reviews, concentrated in junior roles with substantial coding work. The estimate depends on
+the identification assumptions and describes those firms. For your search, inspect the work behind
+the title and collect evidence for the decisions that recur in your target postings.
+[Raymond and Dillon, November 2026 preprint](https://arxiv.org/abs/2611.31083v1)
+
 Track referrals, community contacts and targeted applications separately, and use your own funnel to
 decide where to spend time. Small counts jump around, and a low response rate can reflect fit,
 location, timing or application quality. Change one thing, then review a new batch. One rejection is
@@ -234,7 +249,7 @@ unexpected regressions with your evaluation suite.
 
 ## Resources
 
-All 12 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
+The annotated reading list is in **[resources/](resources/README.md)**.
 
 The ones to begin with:
 

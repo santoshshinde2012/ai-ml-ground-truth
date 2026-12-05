@@ -101,23 +101,22 @@ improves the decision enters the production path.
 
 CatBoost's [categorical-feature support](https://catboost.ai/docs/en/features/categorical-features)
 makes it convenient for many customer tables. LightGBM is another candidate when its training,
-memory and serving behaviour suit the data. Neither wins by default, so compare on the same
-splits and cost budget. Current tabular results depend on model version and evaluation protocol.
-Compare [BeyondArena’s June 2026 benchmark](https://arxiv.org/abs/2606.30410) with the
-[September TabPFN 3.5 report](https://arxiv.org/abs/2609.17895). The second reports aggregate gains
-but does not lead everywhere across full grouped, temporal and large-data slices, and its
-group-feature protocol differs. [Chapter 3](../03-core-machine-learning/README.md) explains how to
-make the comparison match deployment.
+memory and serving behaviour suit the data. Compare them on the same splits and cost budget.
+[Chapter 3](../03-core-machine-learning/README.md) reviews the general tabular benchmarks,
+including where grouped and future-time results differ and which model versions you can run
+locally. For an intervention, the comparison also needs evidence about the actions the policy
+will take. The [reference lab](../labs/README.md) runs locally and gives you a reproducible
+starting point.
 
 The guides explain the specific conditions behind each row. Read them before choosing a library.
 
 ## How to use the newest research
 
-The research review includes sources available through **9 October 2026**. The guides include
-optional challengers: causal, generative recommendation, inventory-learning and survival foundation
-models. Being new does not make them the best starting models. Some are recent preprints or workshop
-results. Industrial engagement results also answer a different question from incremental business
-contribution.
+The **5 December 2026** update adds work on rare conversion outcomes, price experiments where
+customers wait for discounts, and survival prediction. Start with the baselines above. When a
+paper suggests a challenger, check which part of your decision its evidence can support. Ranking
+customers by an advertising response and estimating incremental contribution from an offer are
+separate comparisons.
 
 Promote a candidate only after it clears these comparisons:
 

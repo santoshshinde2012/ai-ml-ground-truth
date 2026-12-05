@@ -118,20 +118,25 @@ current documentation.
   data, GPU driver or every hardware-dependent result.
 
   The `--package` option creates a small package under `src/`, where Chapter 2 puts its tested
-  cleaning functions. This is also the default in uv 0.12 and newer. See
-  [uv's project creation guide](https://docs.astral.sh/uv/concepts/projects/init/). For the Python
-  version, pick the newest one that PyTorch, the
-  deep-learning library you meet in Chapter 4, has ready-built packages for. In September 2026 that
-  is 3.14, as the official
-  [PyTorch installation guide](https://pytorch.org/get-started/locally/) shows. If a needed library
-  lacks a compatible wheel, choose a supported Python version and regenerate the lock on purpose.
+  cleaning functions. uv 0.12 made this the default for applications. Keep the flag to make the
+  intended layout explicit. [uv's project creation guide](https://docs.astral.sh/uv/concepts/projects/init/)
+
+  Python 3.14 is the book's shared setup. PyTorch 2.15, released in October 2026, also supports
+  Python 3.15, including `torch.compile`. Before changing Python, check that the libraries you need
+  provide ready-built packages for your system and accelerator, then regenerate and test the lock.
+  The standalone reference lab needs only Python 3.10 or later.
+  [PyTorch 2.15 release notes](https://pytorch.org/blog/pytorch-2-15-release-blog/) ·
+  [Installation and platform support](https://docs.pytorch.org/get-started/)
 
 - **pandas 3.0 changed some defaults.** Copy-on-Write is now the only mode, so chained assignment
   cannot update the original dataframe. Use a single `.loc[...] = ...` assignment. Text columns also
-  default to a string dtype. Some operations still support `inplace=True`, so seeing it does not
-  date a tutorial. Check the
-  [pandas migration guide](https://pandas.pydata.org/docs/user_guide/copy_on_write.html). NumPy's
-  old aliases such as `np.int`, `np.float` and `np.object` expired in
+  default to a string dtype. In pandas 3.1, `inplace=True` was deprecated for methods including
+  `drop` and `dropna`. Assign the returned dataframe, as in `df = df.dropna()`. `fillna` and
+  `replace` still support the argument.
+  [Copy-on-Write guide](https://pandas.pydata.org/docs/user_guide/copy_on_write.html) ·
+  [pandas 3.1 release notes](https://pandas.pydata.org/pandas-docs/stable/whatsnew/v3.1.0.html)
+
+  NumPy's old aliases such as `np.int`, `np.float` and `np.object` expired in
   [1.24](https://numpy.org/doc/2.3/release/1.24.0-notes.html). NumPy
   [2.0 reintroduced `np.bool`](https://numpy.org/doc/stable/release/2.0.0-notes.html) with boolean
   dtype semantics. Use explicit dtypes when precision matters.
@@ -164,7 +169,7 @@ so it can resume. Official compute links are in this chapter's resources.
 
 ## Resources
 
-All 13 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
+The annotated reading list is in **[resources/](resources/README.md)**.
 
 The ones to begin with:
 
@@ -172,9 +177,9 @@ The ones to begin with:
   Eugene Yan. A free article, 1 hour. The hiring rubric this book is built around.
 - [The Rise of the AI Engineer](https://www.latent.space/p/ai-engineer) — Shawn "swyx" Wang. A free
   article, 1 hour. The essay that first framed the role. Compare it with current vacancies.
-- [AI and Job Postings: From Destruction to Creation?](https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/)
-  — Guillermo Gallacher. A free article, under an hour. Realistic expectations about the junior
-  market.
+- [2026 Q3 US Tech Labor Market Update](https://hiringlab.indeed.com/2026/11/12/2026-q3-us-tech-labor-market-update/)
+  — Daniel Culbertson. Compare recent growth with the pre-pandemic baseline, then check actual
+  vacancies for your location and level.
 - [Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html) — Peter Norvig. A
   free article, under an hour. The antidote to "AI engineer in 30 days".
 

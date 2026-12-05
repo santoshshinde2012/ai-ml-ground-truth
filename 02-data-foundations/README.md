@@ -231,6 +231,14 @@ string storage uses PyArrow when installed and falls back otherwise, as the
 [string migration guide](https://pandas.pydata.org/docs/user_guide/migration-3-strings.html)
 explains.
 
+If your cleaning plan calls for dropping rows, assign the new table with `df = df.dropna()`. The
+[pandas 3.1 release notes](https://pandas.pydata.org/pandas-docs/stable/whatsnew/v3.1.0.html)
+deprecate `inplace` for methods such as `dropna`, `drop` and `reset_index`. Methods including
+`fillna` and `replace` still accept it. For timestamps with timezones, use `series.array` when
+you need to preserve the timezone in the array. The same release deprecates `series.values` for
+those timestamps because it can drop the timezone. Test how your conversion handles the time
+boundaries in the data contract.
+
 Write the expected join cardinality before joining. One customer with three orders and four
 support events produces twelve rows if both event tables are joined directly. Summing the joined
 orders inflates revenue fourfold. Aggregate each event table to the intended grain first. In

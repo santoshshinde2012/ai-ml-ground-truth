@@ -156,11 +156,11 @@ visibility and billing differ by endpoint, so raise the budget only when evaluat
 Self-reported model confidence is not a calibrated routing score. Validate a router against
 labelled outcomes, including escalation calls in the comparison.
 
-The [2026 linguistic-confidence study](https://arxiv.org/abs/2608.28382), whose authors report
-acceptance to EMNLP Findings, separates useful score ordering from calibrated probabilities. For
-your router, measure error among accepted answers against the fraction accepted, then freeze the
-threshold before the release test. Recheck calibration after changing model, prompt or domain.
-Token probabilities and agreement between sampled answers are also signals that need validating.
+The [linguistic-confidence study in EMNLP Findings 2026](https://aclanthology.org/2026.findings-emnlp.1300/)
+separates useful score ordering from calibrated probabilities. For your router, measure error
+among accepted answers against the fraction accepted, then freeze the threshold before the release
+test. Recheck calibration after changing model, prompt or domain. Token probabilities and agreement
+between sampled answers are also signals that need validating.
 
 **Economics you can measure.** Record input, cached input, output and separately reported
 reasoning usage, plus retrieval, tool, storage and hosting charges, retries and failed requests.
@@ -233,6 +233,13 @@ score answer correctness, whether cited passages support claims, and sensible ab
 or conflicting evidence. A citation's presence alone is not support. Twenty query
 families are a debugging exercise, not a precise production quality estimate.
 
+If the application chooses its own searches, repeat the same questions before changing the index.
+In [Gupta and colleagues’ study of one deployed RAG system](https://arxiv.org/abs/2611.31266v1), the
+correct page appeared at least once for 69.4% of 739 questions and in all ten runs for 50.9%. Those
+figures describe one product-documentation system. For your refund assistant, record where the runs
+first diverge and whether the relevant policy reaches the model each time. An occasional hit can
+hide a retrieval path that users cannot rely on.
+
 **Extracting fields from documents.** Appeals, invoices and forms often arrive as PDFs or scans.
 Extracted text (a PDF's text layer, or OCR for scans) is cheap to send and easy to inspect, but can
 lose tables, checkboxes, layout and handwriting. A vision-capable model reading page images keeps
@@ -288,10 +295,16 @@ Its examples describe Anthropic's experience, not universal guarantees.
 Where practical, blind reviewers to candidate identity. Test answer-order and verbosity
 sensitivity. Overall agreement can hide a judge that passes nearly everything. If failure is the
 positive label, failure sensitivity is `TP/(TP+FN)` and false-alarm rate is `FP/(FP+TN)`. Missing
-labels and grader errors are explicit outcomes, not passes. Reset files, databases and tools
-between independent agent trials, and disclose retry/attempt budgets. Report sample size,
-uncertainty and meaningful slices. Respect task/session grouping instead of treating correlated
-trials as new users.
+labels and grader errors are explicit outcomes, not passes. Ask a second reviewer to grade a subset
+independently and inspect the disputed cases. A [30 November 2026 preprint](https://arxiv.org/abs/2611.40719v1)
+on three software-engineering benchmarks shows how the comparison changes when a judge and a human
+are scored against comparable human references. If you have a panel, compare the judge and a
+held-out reviewer with the same set of remaining reviewers. Report results separately for cases
+where the remaining reviewers agree and where they disagree.
+
+Reset files, databases and tools between independent agent trials, and disclose retry/attempt
+budgets. Report sample size, uncertainty and meaningful slices. Respect task/session grouping
+instead of treating correlated trials as new users.
 [Towards a Science of AI Agent Reliability (ICML 2026)](https://proceedings.mlr.press/v306/rabanser26a.html)
 organises reliability around consistency, robustness, predictability and safety. One average
 success score is insufficient for an action-capable system.
@@ -360,12 +373,13 @@ application's failure rate. Test safe stopping when a task or tool cannot be com
 
 **MCP**, the Model Context Protocol, is an open standard connecting clients to tools and data. Learn
 the specification revision your client and server implement. The
-[2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog)
-introduces a stateless core without the earlier initialisation handshake or protocol sessions, and
-adds multi-round-trip requests. Stateful business operations use explicit handles whose access the
-server must enforce. Roots, sampling and logging are deprecated but still work during their
-deprecation window. Earlier-version tutorials can still help, but test compatibility rather than
-assuming it.
+[2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog) describes
+the stable revision as of 5 December 2026. Its core handles requests without an initialisation
+handshake or protocol sessions and supports multi-round-trip requests. Stateful business operations
+use explicit handles whose access the server must enforce. Roots, sampling and logging are
+deprecated, and older methods such as `logging/setLevel` were removed. If you follow an older
+tutorial, test the client and server together on discovery and one read-only call before using it
+in your application.
 
 Learn request/version metadata, discovery, schemas, results/errors and cancellation. Transport
 retries are not exactly-once business transactions. For remote servers, validate token
@@ -408,7 +422,7 @@ context also matter. If training adds no useful benefit, keep the baseline and r
 
 ## Resources
 
-All 49 resources, with notes and a targeted research section, are in
+The annotated resources, including a targeted research section, are in
 **[resources/](resources/README.md)**. The chapter's 100 hours do not include study time for
 optional resources. Start with selected lessons and sections:
 

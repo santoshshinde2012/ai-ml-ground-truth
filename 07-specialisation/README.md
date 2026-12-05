@@ -86,6 +86,13 @@ different sequence of tool actions. Use the
 August 2026, to choose relevant attack cases. A risk checklist alone does not show that your defence
 works.
 
+Include one recovery check that looks at what the system left behind. Suppose the support workflow
+sends a ticket to the wrong queue, then reaches the right one. Check whether the first assignment
+was undone and whether a person received an accurate account of what happened. The November 2026
+SecondChance preprint found completed tasks with unresolved errors in its benchmark. Its recovery
+rates describe the agents and simulated environments it tested.
+[SecondChance](https://arxiv.org/abs/2611.31586v1)
+
 **Capstone, pick one:**
 
 - A reproducible evaluation of one important failure mode.
@@ -149,7 +156,12 @@ the MLSys 2026
 [FlashAttention-4 paper](https://proceedings.mlsys.org/paper_files/paper/2026/hash/ae8b0b5838ba510daff1198474e7b984-Abstract-Conference.html)
 on hardware-aware attention kernels, alongside its
 [March arXiv version](https://arxiv.org/abs/2603.05451). Its results are hardware-specific, so test
-them on your own workload. For adaptation, compare a no-training baseline with one well-chosen SFT
+them on your own workload. When comparing whole training systems, look at the November MLPerf
+Training v6.1 results and record the training workload, hardware and target quality. At project
+scale, measure the time your own run takes to reach the same validation target before and after a
+change. [MLPerf Training v6.1](https://mlcommons.org/2026/11/mlperf-training-v6-1-results/)
+
+For adaptation, compare a no-training baseline with one well-chosen SFT
 or adapter run. Keep demonstrations, preference data and verifiable rewards separate, hold out a
 task evaluation, and include memory and serving cost. A good fine-tuning loss does not show that the
 product task improved.

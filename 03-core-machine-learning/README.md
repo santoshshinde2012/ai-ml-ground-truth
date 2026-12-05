@@ -146,6 +146,12 @@ Three families to know:
 | **Temporal leakage**      | You use information that did not exist at prediction time. Random K-fold on time-ordered data trains on Thursday to predict Wednesday | `TimeSeriesSplit`, or rolling-origin backtesting                                  |
 | **Group leakage**         | Rows from the same entity land on both sides of the split, while you claim performance on unseen entities                            | `GroupKFold` or `StratifiedGroupKFold` for that deployment question               |
 
+In a [December 2026 study of public notebooks](https://doi.org/10.1016/j.infsof.2026.108336), the
+authors found leakage in ordinary operations such as imputing values, encoding categories and
+building text vocabularies. The notebooks were curated, so use the patterns to review code without
+assuming they tell you how often all teams make those mistakes. Start with the step that learns a
+value or category from data and trace which rows it can see.
+
 Two questions, asked before you choose a splitter, prevent most of this: **does a row's identity
 repeat, and does time matter?**
 
@@ -262,37 +268,43 @@ shows why predictive explanations can mislead about interventions.
 <details>
 <summary>Optional research: tabular model comparisons in 2026</summary>
 
-Pretrained tabular models are serious challengers, especially in small/medium IID benchmark
-settings, where rows are sampled independently. The June [BeyondArena
-preprint](https://arxiv.org/abs/2606.30410) evaluated 142 datasets, including time, group and scale
-challenges. It tested then-current versions, including TabPFN-2.6. The September [TabPFN-3.5
-report](https://arxiv.org/abs/2609.17895) claims the overall core lead, yet reports that
-tuned/ensembled MLPs still lead its full grouped, temporal and large slices. Its group-ID protocol
-differs from the original, and headline family rankings combine different variants, including hosted
-Thinking and the released checkpoint. Neither result names a universal winner for one fixed model or
-serving budget.
+The [BeyondArena study](https://arxiv.org/abs/2606.30410v2), revised in October 2026,
+compared models across 142 datasets, including time-ordered and grouped tasks. Its open-weight
+foundation models, including TabPFN-2.6 and TabICLv2, were competitive on many tables up to
+100,000 training rows. Tuned conventional models led on large and grouped settings. The
+[TabPFN-3.5 developer report](https://arxiv.org/abs/2609.17895v4), revised in November, reports
+stronger aggregate results and still finds tuned, ensembled MLPs leading its full grouped,
+temporal and large slices. Check which version ran and whether it received the group identifier.
+
+The [1 December TabPFN-4 release](https://priorlabs.ai/blog-posts/tabpfn-4) adds a hosted challenger.
+The [developer preview](https://priorlabs.ai/technical-reports/tabpfn-4-preview) reports stronger
+results on the large, temporal and grouped slices of BeyondArena, using the group ID as an input
+and one seed for those comparisons. A [2 December benchmark entry](https://github.com/autogluon/tabarena/pull/768)
+ranks the hosted Thinking variant at maximum effort first on its Core2k suite, with longer
+client-side times than the hosted Plus variant. This is a result for a particular API and effort
+budget. The release announcement says public weights are planned for 2027.
 
 | Your setting                                               | Candidates and decision                                                                                                                                             |
 | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | First learning project or limited CPU budget               | Dummy and regularised linear/logistic baseline, then one forest and boosted tree. Finish careful validation before adding models.                                   |
 | Small/medium labelled table with feasible inference budget | Optionally compare a current TabPFN or TabICLv2 checkpoint against the completed boosted baseline. Keep calibration and test labels out of its training context.    |
-| Large/wide data, repeated entities or future deployment    | Compare feasible boosted trees and, when it makes sense, an MLP or foundation model on the actual group/time split. Measure memory, batch and single-request latency. |
+| Large/wide data, repeated entities or future deployment    | Compare feasible boosted trees, an MLP or a foundation model on the actual group/time split. Check which group features will be available and measure end-to-end cost. |
 | Explanation, licensing or operational constraints dominate | Include a simpler interpretable candidate and check the specific code, weight and service licences. Benchmark score is only one reason to choose.                  |
 
-These models use labelled training rows as inference context. Pretrained inference still needs your
-data, and serving still costs something. Pin checkpoint and package versions, time the full
-preprocessing/context/inference path and record where the context came from. As of this review,
-[TabPFN's code and newer weights have different terms](https://github.com/PriorLabs/TabPFN),
-including noncommercial weight restrictions. [TabICLv2](https://github.com/soda-inria/tabicl) is
-another candidate with permissive distribution. Check the chosen checkpoint's terms before a public
-or commercial deployment. This comparison is an optional Week 13 experiment, not extra required
-weeks.
+These models use labelled training rows as inference context. Before sending that context to a
+hosted API, check whether the provider is approved for those rows and whether its time and cost
+fit the decision. Pin the checkpoint or record the API version and effort setting. Time
+preprocessing, context handling and prediction together. [TabPFN's code and newer weights
+have different terms](https://github.com/PriorLabs/TabPFN), including noncommercial weight
+restrictions. [TabICLv2](https://github.com/soda-inria/tabicl) is a permissively licensed
+local candidate. A completed boosted-tree baseline is enough for the chapter. Use Week 13
+for this comparison if the question and budget warrant it.
 
 Also test sensitivity to the labelled context's class balance. The
 [ICML 2026 DistPFN paper](https://proceedings.mlr.press/v306/lee26aw.html) reports accuracy and
 calibration gains under controlled resampling for TabPFN-v2, LoCalPFN and TabICL. That is a reason
-to check training-prior sensitivity, not proof that posterior adjustment fixes arbitrary feature
-drift or improves TabPFN-3.5. Label-shift corrections assume stable feature distributions within
+to check training-prior sensitivity. The study tested earlier models under controlled shifts.
+Label-shift corrections assume stable feature distributions within
 each class. Representative held-out calibration is still the starting point.
 
 </details>
@@ -385,7 +397,7 @@ concrete to attach it to, tends to go better.
 
 ## Resources
 
-All 43 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
+All 44 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
 
 Choose one main textbook or course, plus selected reference sections. Full-resource reading
 estimates are alternatives, not a total to fit inside 80 hours. Pick up the maths as you need it.

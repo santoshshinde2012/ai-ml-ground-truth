@@ -343,12 +343,12 @@ That share is of **assistant users**, not all developers. This self-selected sur
 reported practice and feelings. It does not show that assistants improve learning or independently
 measured productivity.
 
-There is now a small controlled experiment too. In a randomised trial
-[published by Anthropic](https://www.anthropic.com/research/AI-assistance-coding-skills) in January
-2026, 52 developers, mostly junior, learned an unfamiliar Python library with or without an AI
-assistant. The assistant group was not reliably faster, and scored 50% versus 67% on an immediate
-comprehension quiz. That is a reason to protect first attempts, not proof that every kind of AI
-help harms every learner.
+Shen and Tamkin's randomised trial analysed 52 Python users who were new to Trio. They worked
+with or without an AI assistant. The 23 November 2026 revision reports that the assistant group
+scored **15.4 percentage points lower** on a comprehension quiz immediately afterwards. The difference in
+completion time was statistically inconclusive. Most participants reported at least seven years
+of coding experience, so the example matters when an experienced developer learns an unfamiliar
+library too. [Corrected preprint, section 5.2.2](https://arxiv.org/abs/2601.20245v3)
 
 Other designs give different results. A
 [preprint revised on 4 October 2026](https://arxiv.org/abs/2607.08849v2) randomised AI access for
@@ -550,7 +550,7 @@ genuinely disagree, and where stating both sides is more impressive than picking
 | **Can you trust a model-based judge?**                     | Ready-made metric suites let you start measuring immediately                         | Judges are useful only after error analysis has told you what to measure, and must be checked against human labels | Derive criteria from your own failures, then validate the judge                                                                                                 |
 | **Have tabular foundation models replaced boosted trees?** | Recent versions report strong aggregate benchmark results                            | Rankings change with model version, tuning and temporal/grouped deployment protocols                               | Compare trees, a suitable pretrained model and an MLP where warranted. See the version-specific evidence in [Chapter 3](../03-core-machine-learning/README.md). |
 | **Should learners use AI assistants?**                     | They can explain unfamiliar code and support realistic engineering practice          | Delegating a first attempt can bypass the understanding you meant to acquire                                       | Protect independent attempts, then use assistance deliberately. Measure what you can still explain and build yourself.                                          |
-| **Did AI cause changes in junior hiring?**                 | AI could alter which entry-level tasks employers need                                | Macroeconomics, employer mix and changing seniority requirements also affect observed postings                     | Patterns in job-ad data do not settle causation. Plan with current local requirements and your own funnel.                                                      |
+| **Did AI cause changes in junior hiring?**                 | Coding assistance can change what firms hire for                                     | Macroeconomics and employer mix also affect observed hiring                                                       | One natural experiment estimates an effect for firms whose procurement timing changed adoption. Compare that evidence with your market in [Chapter 8](../08-finding-the-work/README.md). |
 | **Is Kubernetes required?**                                | Job descriptions ask for it constantly                                               | Serverless platforms let you ship real systems without it, and the hours are better spent elsewhere                | Docker deeply, Kubernetes on the job. That is a side, and worth knowing you are taking it.                                                                      |
 
 ---
@@ -571,6 +571,12 @@ and 4 explain how to compare a new challenger after the original test results ar
 supports both local and notebook setups, and the schedule accounts for the hours spent on the
 parallel job search. The PDF has bookmarks and links to the published site. The EPUB includes
 reader-compatible images of the web diagrams.
+
+The research update checks selected papers, benchmark results and tool documentation through
+5 December 2026. It includes the corrected coding-assistant study, late-November hiring evidence,
+new comparisons for tabular models and language-model evaluation, and studies that clarify how to
+test offers, prices and churn decisions. The resource notes say where a result came from and which
+decision it can support.
 
 ### The illustrated edition — 30 October 2026
 

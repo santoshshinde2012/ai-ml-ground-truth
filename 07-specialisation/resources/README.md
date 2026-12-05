@@ -4,10 +4,9 @@ Choose one branch of [the chapter](../README.md). The 70 hours cover depth and a
 full-course and book estimates below are alternatives, not extra reading. For ML Engineers, CS336
 Assignment 1 replaces the default production path and capstone.
 
-Sources were checked on **9 October 2026**. For technical claims, prefer a primary paper, course or
-maintainer guide. Recent preprints, peer-reviewed research and vendor engineering accounts are
-labelled separately. Popularity, a competition rank or a founder's revenue does not show hiring
-outcomes or technical soundness.
+The December update adds studies of agent recovery and full-system training performance. For each
+source, check who ran the work, which workload it covers and what was measured before using the
+result in your capstone.
 
 **Browse:** [Start here](#start-here) &nbsp;·&nbsp;
 [Branch A — AI Engineer depth](#branch-a--ai-engineer-depth) &nbsp;·&nbsp;
@@ -88,6 +87,17 @@ Turn those into tests for your system: repeated tasks, perturbed inputs, escalat
 boundaries. Keep harness and evaluator versions fixed, and report uncertainty. Its benchmark results
 do not give universal production failure rates.
 
+### [SecondChance: Benchmarking Reliable Error Recovery in AI Agents](https://arxiv.org/abs/2611.31586v1)
+
+_Atahan Dokme, Adar Avsian and Larry Heck_ &nbsp;·&nbsp; Preprint, 23 November 2026
+&nbsp;·&nbsp; Free &nbsp;·&nbsp; 1 hour
+
+Start with Section 3 and compare what counts as correcting the mistake with what counts as
+finishing the task. The benchmark restarts agents at errors observed in three simulated task
+environments. Its tests also inspect state, policy compliance and repair cost. In your own
+rehearsal, check the final ticket state, any remaining side effects and the message sent to the
+user. The benchmark's particular checkpoints and scoring rules govern its reported rates.
+
 ### [OWASP LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/)
 
 _OWASP GenAI Security Project_ &nbsp;·&nbsp; Official community guidance, 3 August 2026
@@ -163,6 +173,16 @@ then check which attention backend your framework actually selects. Keep the pap
 assumptions separate from your project's measurements. Explain a bottleneck before trying a kernel
 optimisation. Benchmark speed-ups may not carry over to a different device, model or sequence
 length.
+
+### [MLPerf Training v6.1 results](https://mlcommons.org/2026/11/mlperf-training-v6-1-results/)
+
+_MLCommons Training working group_ &nbsp;·&nbsp; Benchmark release, 16 November 2026
+&nbsp;·&nbsp; Free &nbsp;·&nbsp; 30–60 minutes
+
+The round adds a new recommender workload and a large-model post-training workload. Choose one
+benchmark and compare the submissions under the same rules and target. Record the system, device
+count and training workload before interpreting time to train. For your capstone, carry over the
+comparison method and measure against your own fixed validation target.
 
 ## Branch C — Data Scientist depth
 

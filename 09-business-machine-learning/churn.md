@@ -445,7 +445,7 @@ Survival handles observation limits. It does not turn observational customer his
 retention experiments.
 
 <details>
-<summary id="a-current-survival-foundation-model-challenger">Optional research: a survival foundation-model challenger</summary>
+<summary id="a-current-survival-foundation-model-challenger">Optional research: survival foundation models</summary>
 
 [SurvPFN](https://arxiv.org/abs/2606.04564), revised June 2026 and accepted to the ICML 2026
 Foundation Models for Structured Data workshop, uses a NanoTabPFN-style architecture pretrained on
@@ -454,11 +454,21 @@ synthetic censored-survival tasks. Its evaluation uses cross-validation on 22 da
 censoring, so it does not settle a winner for large longitudinal CRM tables. The authors report Cox
 as best in their evaluation, with no statistically significant pairwise model differences.
 
-For a small censored dataset, you can compare it with Cox, survival forests and boosting on the
-same landmarks and future cohorts. Report horizon calibration, IPCW metrics, IBS, uncertainty,
-runtime and licence constraints. Test censoring and feature patterns unlike its prior. This is
-optional depth after the 25-hour prototype. Survival prediction still does not identify retention
-treatment effects.
+[SurvICL](https://arxiv.org/abs/2610.22242v1), an October 2026 preprint, leads Cox on the authors'
+aggregate ranking by integrated Brier score across 63 datasets held out from model development.
+Within each dataset, the comparison uses event-stratified random splits, while a renewal service
+needs a future-cohort comparison. The approach covers one event type with right censoring.
+Competing events and time-varying covariates remain extensions.
+
+[Kim, Lai and Zhang](https://arxiv.org/abs/2601.22259v3), revised in November 2026, adapt tabular
+classifiers such as TabPFN-2.5 to estimate survival at a series of time points without treating
+unknown outcomes as negatives. Their time-varying evaluation uses six benchmark datasets. The
+results concern the model versions and survival formulations they tested.
+
+For an optional comparison after the prototype, keep Cox, survival forests or boosting as the
+baseline. Evaluate the same landmarks on a later cohort and check calibration at the horizon
+you actually use, censoring assumptions, IPCW metrics, IBS and operating cost. Use the resulting
+probabilities for the prediction question. The effect of a retention action needs its own evidence.
 
 </details>
 

@@ -48,6 +48,16 @@ Postings and a rebound do not prove that AI caused hiring, or that your country 
 > **Worth knowing.** The headline finding is a correlation. The roughly 15% rebound is measured from
 > a coding-assistant release date, which invites a causal reading the data does not support.
 
+### [2026 Q3 US Tech Labor Market Update](https://hiringlab.indeed.com/2026/11/12/2026-q3-us-tech-labor-market-update/)
+
+_Daniel Culbertson, Indeed Hiring Lab_ &nbsp;·&nbsp; US postings analysis, 12 November 2026
+&nbsp;·&nbsp; Free &nbsp;·&nbsp; 30 minutes
+
+Read the table comparing annual changes with the February 2020 baseline. By 23 October, US
+software development postings in the index were up 23.8% year over year, while the level was still
+below that baseline. Both comparisons matter when you hear that demand has recovered. The series
+counts postings across levels, so check what is open in your own market before choosing a role.
+
 ### [Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html)
 
 _Peter Norvig_ &nbsp;·&nbsp; Article &nbsp;·&nbsp; Free &nbsp;·&nbsp; under an hour
@@ -109,8 +119,9 @@ delegation comparisons are descriptive, and an essay differs from learning a pro
 Pair it with
 [Heickal and Lan's 2026 classroom-feedback workshop paper](https://proceedings.mlr.press/v339/heickal26a.html).
 There, feedback went to failed submissions, and the reported links are with completion and retries,
-not later unaided mastery. Read both alongside the book's coding trial to keep interventions and
-outcomes apart. A polished artefact made with AI help is not a retention test.
+not later unaided mastery. Read both alongside the book's
+[coding trial](https://arxiv.org/abs/2601.20245v3), revised on 23 November 2026, and compare what
+each study asked learners to do without help.
 
 ### [Deliberate Practice and Performance: A Meta-Analysis](https://journals.sagepub.com/doi/10.1177/0956797614535810)
 

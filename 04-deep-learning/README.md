@@ -67,10 +67,11 @@ framework later when a project or team needs one. Keras supports custom PyTorch 
 still lets you learn the loop. JAX is useful beyond very large training runs too. The point is a
 consistent first project.
 
-The official [PyTorch 2.14 release](https://pytorch.org/blog/pytorch-2-14-release-blog/), published
-2 September 2026, adds compiler, hardware and distributed-runtime work. Pin a supported release and
-use its docs. A release-note speedup on one kernel or device does not predict your model's
-end-to-end speed. Several new features are marked experimental.
+[PyTorch 2.15](https://pytorch.org/blog/pytorch-2-15-release-blog/) was released on 28 October
+2026. It supports Python 3.11 through 3.15 and adds `torch.compile` support for 3.15. Use the
+Python version from your Chapter 1 project and check the installation options for your operating
+system and device. Pin a supported PyTorch build and run an eager baseline before you try a new
+compiler or accelerator setting.
 
 ## What to learn
 
@@ -144,7 +145,7 @@ shows separate training and evaluation loops.
 Check the loss contract too. For ordinary multiclass classification, pass unnormalised logits to
 `CrossEntropyLoss`, with class-index targets of the expected shape and dtype. Applying softmax first
 changes the objective. Use valid probability targets only when the task calls for them. The
-[loss documentation](https://docs.pytorch.org/docs/2.14/generated/torch.nn.CrossEntropyLoss.html)
+[loss documentation](https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html)
 also explains ignored targets and reduction. For epoch loss, sum the loss numerator and its
 intended denominator across batches, then divide. A plain average of batch means can overweight a
 short last batch or a sequence with few supervised tokens.
@@ -204,7 +205,7 @@ whether to keep the pretrained running statistics or adapt them on training data
 return the relevant backbone modules to evaluation mode after each outer `model.train()` call,
 leaving the new head in training mode. Record the choice, and keep validation data out of
 statistics updates.
-[PyTorch's BatchNorm documentation](https://docs.pytorch.org/docs/2.14/generated/torch.nn.BatchNorm2d.html)
+[PyTorch's BatchNorm documentation](https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm2d.html)
 describes running statistics. Evaluation mode and gradient freezing are separate controls.
 
 **Attention, built by hand.** Follow Karpathy's
@@ -223,6 +224,14 @@ products growing with head dimension and over-concentrating the softmax. Learned
 meet those assumptions exactly, so this explains the scale rather than proving exact normalisation
 for every trained head. Apply a causal mask before softmax, so a masked future token gets no
 attention weight, however large its unmasked score.
+
+When comparing attention implementations, measure a supported exact-softmax baseline before
+trying an approximation. In
+[The Kernel Reality Check](https://arxiv.org/abs/2611.22947v1), accepted at NeurIPS 2026,
+FlashAttention was faster and used less memory than the tested kernelized methods in the
+authors’ GPT-2 and vision-transformer training runs on an A100. Some approximations used less
+memory for autoregressive generation. Choose the sequence lengths you expect to use and measure
+training and inference separately.
 
 To test causal masking, change a future token and check earlier logits stay the same within
 numerical tolerance, in evaluation mode. Shift targets correctly for next-token prediction, checking
@@ -258,8 +267,16 @@ memory, examples or tokens per second, and the same validation metric as the eag
 or less stable result is still a useful experiment
 ([official compile tutorial](https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html)).
 
-**Where recent research fits.** The material below was checked on 9 October 2026. It is
-orientation and optional depth within the 90 hours. Reproducing a frontier model is extra work.
+**Measure the wait for data as well as the model.** If the accelerator sits idle between batches,
+measure the wait for the next batch and the time spent on training steps. More loader workers can
+use more host memory after throughput stops improving. In
+[Andersen and colleagues’ November 2026 preprint](https://arxiv.org/abs/2611.37532v1), that happened
+in a ResNet-50 run on ImageNet using JPEG inputs. Their language-model runs were bottlenecked by
+compute. Try a small worker-count sweep on your own input pipeline. Keep batch size fixed and
+record throughput, peak host memory and the time to the first batch of an epoch.
+
+**Where recent research fits.** These examples are optional depth within the 90 hours.
+Reproducing a frontier model is extra work.
 
 | Source and evidence                                                                                                                                                     | What to learn                                                                                                 | Bounded exercise                                                                                                                                      |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -277,7 +294,7 @@ The primary papers and current implementation guides are in the resource list.
 
 ## Resources
 
-All 30 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
+All 31 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
 The main path uses selected sections, so the full-course hour estimates are not extra work.
 
 The ones to begin with:
@@ -316,7 +333,7 @@ progress. Save preprocessing and tokeniser versions too. Resuming mid-epoch can 
 sampler or data-loader position. Practise resuming from it. To judge whether an
 ablation helped, record how results vary across repeated runs. A seed does not guarantee identical
 results across releases or devices
-([PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.14/notes/randomness.html)).
+([PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.15/notes/randomness.html)).
 
 Run ablations on development data. For an independent performance claim, open the final test after
 you finish model selection. Report what you observed, including a network that loses to the trees,

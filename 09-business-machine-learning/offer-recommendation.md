@@ -364,6 +364,16 @@ a ready-made multi-arm budget allocator. For several offers, estimate each suppo
 value and cost, then use an allocation method that enforces your real constraints. A simple policy
 with reliable value can beat a more accurate effect model whose decision threshold is unstable.
 
+**When conversions are rare.** Balancing positive and negative outcomes can change the probability
+scale in each arm. That matters when the policy uses the difference between those probabilities.
+[Rudaś and Jaroszewicz](https://link.springer.com/article/10.1007/s10994-026-07201-z), published
+25 November 2026 in _Machine Learning_, study a training-only label transformation with a known
+way to recover the original effect scale in binary randomised trials. Benefits varied by base
+learner. If you try it, compare with a model trained on the original labels and evaluate both on
+the same held-out cohort with its natural outcome rate. Check group-level effect estimates and
+policy value as well as uplift ranking. A binary conversion result leaves the margin comparison
+to your own data.
+
 <details>
 <summary>Optional research: a pretrained causal prior</summary>
 

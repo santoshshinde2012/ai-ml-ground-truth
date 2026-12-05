@@ -754,6 +754,16 @@ time switchbacks fit, randomise the blocks and allow for carryover, washout and 
 cycles. [Bojinov, Simchi-Levi and Zhao](https://arxiv.org/abs/2009.00148) study switchback design
 under carryover assumptions. Simply alternating prices by day is not a valid randomised design.
 
+Suppose customers know a discount is likely to return. Some wait, so a low-price block can pick
+up purchases deferred from the preceding block. In
+[Wu and colleagues' price switchback study](https://arxiv.org/abs/2410.14904v2), revised in
+October 2026, two price levels cannot identify demand sensitivity near the current price in their
+single-product model with unlimited supply and forward-looking buyers. The authors propose a
+three-price design and a specific estimator under those assumptions. Before designing your test,
+decide whether you need the effect of a lasting price change or the effect of a repeating promotion
+schedule. Record prior prices and check whether purchases move between blocks when the schedule
+changes.
+
 Write a pre-experiment memo covering the action grid, allocation unit, primary profit metric,
 minimum detectable effect, number of independent clusters or blocks, duration, return-maturity
 window, customer-policy constraints and stop rules. Keep the same primary analysis if results

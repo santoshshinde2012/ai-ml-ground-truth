@@ -197,8 +197,10 @@ your workload and hardware. Learn how KV-cache allocation, continuous batching a
 memory, throughput and latency. Record arrival rate, concurrency, input/output lengths, time to
 first token, time per output token, p95 end-to-end latency, failures and cost per successful task.
 Report the load at which the service still meets its objectives, not peak tokens per second at
-unusable latency. [vLLM's serving benchmark](https://docs.vllm.ai/en/stable/cli/bench/serve/) gives
-a starting harness. Include the warmup and runtime configuration in your report.
+unusable latency. [vLLM's serving benchmark](https://docs.vllm.ai/en/stable/cli/bench/serve/#goodput)
+reports goodput, the number of successful requests per second that meet your latency targets. Try
+several arrival rates and keep the request mix fixed. Record the warmup and runtime configuration,
+and report failed requests alongside goodput so the team can see what users would experience.
 
 Separate process liveness from readiness to serve a compatible, loaded release. Load artifacts and
 required resources before accepting traffic. FastAPI's
@@ -225,6 +227,12 @@ tool-call failure rates, evaluation pass rate on a live sample, cost and latency
 freshness, schema changes and join coverage early, because a broken pipeline can look like model
 drift. An input distribution alert shows a change, not its effect on prediction quality. Tie quality
 alerts to outcomes once those outcomes are available.
+
+Version your telemetry with the release. In the [21 November 2026 OpenTelemetry GenAI release](https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0),
+inference duration moved from `gen_ai.client.operation.duration` to
+`gen_ai.client.inference.duration`. Before changing instrumentation, run a known request and check
+its trace, latency and token-usage measurements all reach the dashboard. A quiet alert can mean its query
+still uses an old metric name.
 
 An agent also needs repeated-task consistency, sensitivity to small input changes, correct
 escalation, and checks for unauthorised actions. The peer-reviewed ICML 2026 paper
@@ -329,20 +337,24 @@ quality.
 | Baseline (single model, full prompt) | \$2.40              | 71%            | No caching                                                              |
 | Cached static prefix (~2k tokens)    | \$1.10              | 71%            | Measure eligible tokens, hit rate and model-specific read/write charges |
 | Route easy queries to smaller model  | \$0.85              | 68%            | Check quality drop before shipping                                      |
-| Batch endpoint for async work        | \$0.55              | 71%            | Use the provider's asynchronous deadline; record observed turnaround    |
+| Batch endpoint for async work        | \$1.20              | 71%            | 50% off the eligible model charges in this example                     |
 
 Fill in your own numbers from provider logs. Treat any figure in a tutorial, including this table,
-as a placeholder until you measure.
+as a placeholder until you measure. The batch example assumes the full \$2.40 baseline consists of
+eligible model charges. Apply your actual discount to the eligible part of your bill.
 
 Keep provider details in the experiment configuration. OpenAI's
 [prompt-caching guide](https://developers.openai.com/api/docs/guides/prompt-caching) describes
 exact-prefix reuse. Minimums, retention and read/write pricing depend on model generation and
 settings, so do not budget with a universal discount. Its
-[Batch API](https://developers.openai.com/api/docs/guides/batch) currently offers a 50% discount for
-supported work with a 24-hour completion window. A batch can expire with partial results. Before
-retrying unfinished work, reconcile successes and request-level errors by `custom_id`, not output
-order. Measure turnaround instead of promising interactive latency. When comparing alternatives,
-count retries, tool calls, judge usage, storage and idle compute.
+[Batch API](https://developers.openai.com/api/docs/guides/batch) offered a 50% discount for supported
+work within a 24-hour completion window as of 5 December 2026. A batch can expire with partial
+results. Before retrying unfinished work, reconcile successes and request-level errors by `custom_id`,
+not output order. For work that needs follow-up calls, OpenAI’s November 2026
+[Responses background beta](https://developers.openai.com/api/docs/guides/background) offers two-hour
+and eight-hour options for the initial response on supported models. Check the supported model and
+temporary data-storage terms before sending data. Compare whole-job turnaround and cost, including
+retries, tool calls, judge usage, storage and idle compute.
 
 For self-hosting, the answer is arithmetic, not preference. Compare monthly API cost with GPU
 hours (including idle time) plus the engineering hours to run it. Then find the request volume
