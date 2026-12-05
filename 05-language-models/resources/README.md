@@ -1,6 +1,6 @@
 # Resources — Chapter 5: Language models and AI engineering
 
-Everything referenced in [the chapter](../README.md), grouped by purpose. **49 resources** are
+Everything referenced in [the chapter](../README.md), grouped by purpose. **51 resources** are
 listed. This is a catalogue, not a list to finish. The main chapter uses selected lessons and
 readings within its 100-hour budget.
 
@@ -116,9 +116,12 @@ _MCP specification maintainers_ &nbsp;·&nbsp; Documentation &nbsp;·&nbsp; Free
 hours
 
 Explains the stateless core, removed initialisation/protocol sessions, multi-round-trip requests and
-feature lifecycle. Roots, sampling and logging are deprecated, not yet removed. Older tutorials can
-still be right for an earlier deployed revision. Read it with client/server compatibility tests. A
-transport retry is not business idempotency.
+feature lifecycle. Roots, sampling and logging are deprecated. Check the removed methods
+separately, including `logging/setLevel`. The [TypeScript v2 SDK](https://ts.sdk.modelcontextprotocol.io/v2/)
+implements the July revision. The [v1 maintenance line](https://ts.sdk.modelcontextprotocol.io/)
+targets `2025-11-25` and earlier. Use an SDK that supports the revision both ends implement and
+verify it with an integration test. The maintainers’ [11 November release plan](https://blog.modelcontextprotocol.io/posts/mcp-release-cycle/)
+targets 30 March 2027 for the next revision.
 
 ### [Anthropic Engineering blog](https://www.anthropic.com/engineering)
 
@@ -164,16 +167,36 @@ metrics. Its model/benchmark results argue for repeated trials, perturbations an
 reporting over a single average. Choose a few metrics that matter for your task. Copy a full
 benchmark profile into a small learner project only with a reason.
 
-### [When Linguistic and Internal Confidence Diverge in Large Language Models](https://arxiv.org/abs/2608.28382)
+### [When Linguistic and Internal Confidence Diverge in Large Language Models](https://aclanthology.org/2026.findings-emnlp.1300/)
 
-_Hefan Zhang and coauthors_ &nbsp;·&nbsp; August 2026 preprint, revised 4 September; authors report
-EMNLP Findings acceptance &nbsp;·&nbsp; Free &nbsp;·&nbsp; 1–2 hours of optional reading
+_Hefan Zhang and coauthors_ &nbsp;·&nbsp; EMNLP Findings, October 2026 &nbsp;·&nbsp; Free
+&nbsp;·&nbsp; 1–2 hours of optional reading
 
 Separates association, numerical agreement and calibration of reported confidence. Its open-model
 experiments argue for checking confidence against task correctness before routing or abstention.
 Logit and semantic-entropy measures are proxies too. Compare accepted-answer error with coverage and
 cost on independent cases. A useful ranking signal is not automatically a probability of being
 correct. These experiments do not show calibration for your current provider model.
+
+### [Agentic Systems Need Multi-Run Evaluation](https://arxiv.org/abs/2611.31266v1)
+
+_Karan Gupta, Sumit Bhatia and Yunyao Li_ &nbsp;·&nbsp; 2026 preprint, authors report NeurIPS workshop
+acceptance &nbsp;·&nbsp; Free &nbsp;·&nbsp; about 1 hour
+
+Ten runs per question show how evidence retrieval varies in one product-documentation assistant.
+Repeat a few of your own question families, hold the document snapshot fixed, and inspect the first
+decision that differs across runs. Report evidence found per run and per question family. The
+study’s rates belong to its deployed system.
+
+### [When Agreement Hides Disagreement](https://arxiv.org/abs/2611.40719v1)
+
+_Junda He and coauthors_ &nbsp;·&nbsp; Preprint, 30 November 2026, authors report ICSE 2027 acceptance
+&nbsp;·&nbsp; Free &nbsp;·&nbsp; about 1 hour
+
+The authors compare judge agreement with human agreement under the same rating procedure. Read the
+setup for disputed code summaries, commit messages and code-readability judgements. Preserve each
+reviewer’s score for a small portion of your own cases. This lets you see whether a judge’s apparent
+error is concentrated where people also disagree.
 
 ### [Mid-Harness: Scaling Actions Between Model and Harness for Terminal Agents](https://arxiv.org/abs/2609.39982)
 
@@ -478,8 +501,10 @@ _OpenAI and community contributors_ &nbsp;·&nbsp; Repository &nbsp;·&nbsp; Fre
 
 Provider-maintained runnable examples for selected API patterns and evaluation methods. Use the
 recipe that matches your task, then check its dependencies, supported model and current endpoint.
-Separate portable design ideas from provider-specific interfaces and charges. You can use a recipe
-without adopting its whole application architecture.
+OpenAI’s [17 November 2026 API changelog](https://developers.openai.com/api/docs/changelog) lists
+GPT-6.2 Astra and Sol on both Responses and Chat Completions, with tool calling for those models on
+Responses. Record the endpoint and capability your evaluation exercised as well as the model name.
+Keep the portable design ideas from the recipe and check interface details against the provider.
 
 ### [Simon Willison's blog](https://simonwillison.net/)
 

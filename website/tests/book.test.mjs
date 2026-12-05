@@ -94,6 +94,19 @@ test('print edition isolates repeated chapter anchors', () => {
   assert.ok(!two.includes('id="p-01-getting-oriented-resources"'));
 });
 
+test('print edition keeps live web addresses when exported from a local server', () => {
+  const html = printContent(
+    '<a href="/guide/book/chapter/#section">Chapter</a><a href="/guide/lab-reference/evaluation.json">Report</a><a href="https://example.com/paper">Paper</a><a href="//example.com/data">Data</a><img src="/guide/cover.png" alt="Cover">',
+    'reader-guide',
+    'https://books.example',
+  );
+  assert.ok(html.includes('href="https://books.example/guide/book/chapter/#section"'));
+  assert.ok(html.includes('href="https://books.example/guide/lab-reference/evaluation.json"'));
+  assert.ok(html.includes('href="https://example.com/paper"'));
+  assert.ok(html.includes('href="//example.com/data"'));
+  assert.ok(html.includes('src="/guide/cover.png"'));
+});
+
 test('legacy diagram themes cannot override the reader appearance', async () => {
   const source =
     '```mermaid\n%%{init: {"theme":"base"}}%%\nflowchart LR\n accDescr: Data becomes evidence.\n A[Data] --> B[Evidence]\n```';

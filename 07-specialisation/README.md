@@ -4,12 +4,14 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** The shared path ends here. Pick one of three roles: AI Engineer, ML Engineer
-or Data Scientist. Spend about forty hours going deeper and thirty on a capstone matched to that
-role's interviews. One branch done well beats three sampled.
+Look at the project you have built and the kind of work you want to do next. An AI Engineer
+might test where the subscription support assistant gives the wrong policy answer. An ML Engineer
+might check whether churn scores can be rebuilt from source data and served within a latency
+budget. A Data Scientist might estimate what a retention offer changed and write a recommendation
+with its uncertainty. Each capstone asks for different evidence from the same domain.
 
-**Extend the same thread.** Build your capstone on the dataset, model or LLM app from Chapters 2–6,
-not a new tutorial project. One connected story beats three unrelated repos.
+Choose the branch that matches the work you want. Use the data, model or application you already
+know where it fits, so your capstone time goes into answering a deeper question.
 
 **In this chapter:** [AI Engineer](#branch-a--ai-engineer) &nbsp;·&nbsp;
 [ML Engineer](#branch-b--ml-engineer) &nbsp;·&nbsp; [Data Scientist](#branch-c--data-scientist)
@@ -20,9 +22,8 @@ not a new tutorial project. One connected story beats three unrelated repos.
 Plan about 40 hours of depth and 30 on the capstone, and budget the capstone first. It is the point
 of this chapter, so fit the depth work around it.
 
-Do one branch. The shared path you have finished keeps the other two open for later.
-
-You do not need to master every topic below. Think in three levels of depth:
+The table shows which problems to work through in your chosen branch and which topics can wait
+until you have a reason to use them.
 
 | Branch | Build in your capstone | Explain using your results | Recognise, and defer unless needed |
 | --- | --- | --- | --- |
@@ -30,9 +31,9 @@ You do not need to master every topic below. Think in three levels of depth:
 | ML Engineer | One reproducible data/model/serving path with a load test and rollback | Bottlenecks, feature consistency and release artifacts that work together | Distributed training, custom kernels and post-training beyond the chosen project |
 | Data Scientist | One randomised analysis or a well-argued observational design, with uncertainty and a decision memo | Assignment, estimand, missing outcomes, sensitivity and limits | The full catalogue of causal estimators. Choose the design first, then its estimator |
 
-These hours assume the project and environment from earlier chapters. Record your actual time, and
-shrink the capstone if integration or getting data eats the budget. The goal is one finished system,
-not familiarity with every research direction listed.
+These hours assume the project and environment from earlier chapters. Record your actual time.
+If getting data or building an integration takes longer than expected, narrow the question so you
+can finish the capstone and show what your result supports.
 
 [Chapter 8: Finding the work](../08-finding-the-work/README.md) should already be running alongside
 this chapter. If it is not, start it today.
@@ -46,8 +47,8 @@ intervention.
 
 ## What you will be able to do
 
-Go deep on one role, finish a capstone that matches its interviews, and explain in writing why you
-did not sample the other two.
+Finish a capstone that reflects the work you want to do, and explain which choice mattered most,
+what evidence you collected and where the result stops applying.
 
 ## Branch A — AI Engineer
 
@@ -84,6 +85,13 @@ different sequence of tool actions. Use the
 [OWASP LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), published 3
 August 2026, to choose relevant attack cases. A risk checklist alone does not show that your defence
 works.
+
+Include one recovery check that looks at what the system left behind. Suppose the support workflow
+sends a ticket to the wrong queue, then reaches the right one. Check whether the first assignment
+was undone and whether a person received an accurate account of what happened. The November 2026
+SecondChance preprint found completed tasks with unresolved errors in its benchmark. Its recovery
+rates describe the agents and simulated environments it tested.
+[SecondChance](https://arxiv.org/abs/2611.31586v1)
 
 **Capstone, pick one:**
 
@@ -148,7 +156,12 @@ the MLSys 2026
 [FlashAttention-4 paper](https://proceedings.mlsys.org/paper_files/paper/2026/hash/ae8b0b5838ba510daff1198474e7b984-Abstract-Conference.html)
 on hardware-aware attention kernels, alongside its
 [March arXiv version](https://arxiv.org/abs/2603.05451). Its results are hardware-specific, so test
-them on your own workload. For adaptation, compare a no-training baseline with one well-chosen SFT
+them on your own workload. When comparing whole training systems, look at the November MLPerf
+Training v6.1 results and record the training workload, hardware and target quality. At project
+scale, measure the time your own run takes to reach the same validation target before and after a
+change. [MLPerf Training v6.1](https://mlcommons.org/2026/11/mlperf-training-v6-1-results/)
+
+For adaptation, compare a no-training baseline with one well-chosen SFT
 or adapter run. Keep demonstrations, preference data and verifiable rewards separate, hold out a
 task evaluation, and include memory and serving cost. A good fine-tuning loss does not show that the
 product task improved.

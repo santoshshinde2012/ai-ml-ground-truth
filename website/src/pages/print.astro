@@ -5,6 +5,7 @@ import { plateFor } from '../lib/plates.mjs';
 import { getBook, bookHref, basePath, printContent, orderForEdition } from '../lib/book.mjs';
 import { edition, repository } from '../lib/catalog.mjs';
 const docs = orderForEdition(await getBook());
+const siteOrigin = Astro.site?.origin ?? '';
 ---
 
 <Base
@@ -47,7 +48,7 @@ const docs = orderForEdition(await getBook());
         <p class="print-source">
           Web edition: <a href={bookHref(d.slug)}>{d.title}</a>
         </p>
-        <article class="prose" set:html={printContent(d.html, d.slug)} />
+        <article class="prose" set:html={printContent(d.html, d.slug, siteOrigin)} />
       </section>
     ))}
   </main>

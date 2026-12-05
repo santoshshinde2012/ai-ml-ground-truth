@@ -273,6 +273,14 @@ def check_epub(path: Path) -> list[str]:
                         issues.append(prefix + f"{name} has a figcaption that is not the first or last child of its figure")
                 if any(nav.get("aria-label") is not None for nav in root.findall(".//{*}nav")):
                     issues.append(prefix + f"{name} has aria-label on a navigation element")
+                for image in root.findall(".//{*}img"):
+                    if "diagram-image" not in image.get("class", "").split():
+                        continue
+                    source = urlsplit(image.get("src", ""))
+                    if source.scheme or source.netloc or not source.path.endswith(".png"):
+                        issues.append(prefix + f"{name} has a diagram that is not a bundled PNG")
+                    if not image.get("alt", "").strip():
+                        issues.append(prefix + f"{name} has a diagram without alternative text")
                 for node in root.iter():
                     for attribute in ("href", "src"):
                         value = node.get(attribute)

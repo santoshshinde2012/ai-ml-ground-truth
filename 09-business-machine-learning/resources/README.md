@@ -3,10 +3,9 @@
 [Chapter](../README.md) &nbsp;·&nbsp; [Offers](../offer-recommendation.md) &nbsp;·&nbsp;
 [Prices](../price-recommendation.md) &nbsp;·&nbsp; [Churn](../churn.md)
 
-**Sources checked for the October 2026 revision.** The recommendations combine these sources. Each
-paper or document shows a capability or result under stated assumptions, not a universally best
-model. Read each source alongside its task instead of working through the list. Each guide explains
-the assumptions behind the methods it recommends.
+**Research notes updated 5 December 2026.** Read each source alongside the problem it addresses.
+The guides explain the assumptions behind each method and the evidence you need for your own
+decision.
 
 **Browse:** [Start here](#start-here) &nbsp;·&nbsp;
 [Offer recommendation and retention effects](#offer-recommendation-and-retention-effects)
@@ -78,6 +77,12 @@ splits were built and the limitations before reproducing a leaderboard result.
 | [UpliftBench](https://arxiv.org/abs/2608.00915)                                               | August 2026 preprint                        | Do ranking and cost-based policy selection agree?                              | Dataset-specific evidence; some threshold comparisons reuse evaluation data      |
 | [UNIQUE](https://arxiv.org/abs/2609.23718)                                                    | September 2026 preprint                     | Does unified generative retrieval/ranking justify its serving complexity?      | Feed-engagement results do not validate paid-incentive profit                    |
 
+### [Rudaś and Jaroszewicz — Class Flipping for Uplift Modeling](https://link.springer.com/article/10.1007/s10994-026-07201-z)
+
+_Machine Learning · 25 November 2026._ Compare rare binary outcomes in treatment and control.
+The paper shows how a training-label transformation can recover the original effect scale under
+its assumptions. Its results vary by base learner. Validate policy value and profit separately.
+
 ### [CIPS/CDR — Ranking evaluation from deterministic slates](https://arxiv.org/abs/2603.21485)
 
 _ICLR 2026 conference paper · March 2026 arXiv version · optional ranking research._ See the
@@ -125,6 +130,13 @@ pricing intervention.
 _Research paper._ Optional depth for when users share inventory or a market, so randomising
 individuals creates interference. Switchback periods, carryover and inference need an explicit
 design. Alternating a price each day is not enough on its own.
+
+### [Wu et al. — Switchback Price Experiments with Forward-Looking Demand](https://arxiv.org/abs/2410.14904v2)
+
+_ACM EC 2026 extended abstract · full manuscript revised 15 October 2026._ Read this if shoppers
+can wait for an expected discount. The result about two versus three prices concerns local demand
+sensitivity in a single-product model with unlimited supply. Use it to decide what your own
+experiment needs to distinguish between purchase timing and the effect of a lasting price change.
 
 ### [Causal Foundation Models with Continuous Treatments — CCPFN](https://arxiv.org/abs/2605.15133)
 
@@ -182,6 +194,14 @@ _June 2026 paper · accepted to the ICML Foundation Models for Structured Data w
 small-data censored-survival comparison. The authors report Cox as best and no significant pairwise
 model differences. Test future-cohort calibration and censoring assumptions. This is not a
 longitudinal retention-policy experiment.
+
+### [Alberge et al. — SurvICL](https://arxiv.org/abs/2610.22242v1) and [Kim, Lai and Zhang — Tabular Foundation Models Can Do Survival Analysis](https://arxiv.org/abs/2601.22259v3)
+
+_October 2026 preprint and November 2026 preprint revision._ The first compares a survival-specific
+model with Cox and other methods on held-out datasets using event-stratified random splits. The
+second adapts tabular classifiers to survival and includes six datasets with changing covariates.
+Use them to choose an optional comparison. Check your time split, censoring and operating horizon
+on your own data before promoting a model.
 
 ## Policy evaluation and operation
 

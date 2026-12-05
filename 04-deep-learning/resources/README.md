@@ -4,9 +4,9 @@ Resources for [the chapter](../README.md), grouped by purpose. The main path use
 and sections within 90 hours. Finishing everything below would take far longer. Hours are planning
 estimates, not course-provider promises.
 
-Current course and tool guidance was checked on **9 October 2026**. Foundations stay useful when
-their APIs need updating. Recent papers are labelled by evidence type. Reported benchmark gains hold
-under the authors' setup, not necessarily on your project.
+The course selections date from the October 2026 review. The December edition updates the
+PyTorch release notes and adds studies on training pipelines and attention. Check the reported
+hardware and workloads before using a benchmark to plan your own run.
 
 **Browse:** [Start here](#start-here) &nbsp;·&nbsp; [Optional depth](#optional-depth) &nbsp;·&nbsp;
 [Keep for reference](#keep-for-reference)
@@ -197,6 +197,11 @@ Study hardware-aware kernel scheduling and memory movement. Compare the attentio
 implementation, and identify the device assumptions. Profile a supported backend on your own
 workload. Avoid copying the paper's hardware result into an end-to-end speed estimate.
 
+Compare it with [The Kernel Reality Check](https://arxiv.org/abs/2611.22947v1), a benchmark
+[accepted at NeurIPS 2026](https://neurips.cc/virtual/2026/poster/149008). Read the training
+and autoregressive-generation measurements separately. An approximation that reduces the
+memory needed while generating tokens still needs a quality check and timing on your workload.
+
 ## Keep for reference
 
 Use these while debugging or measuring a run.
@@ -247,15 +252,25 @@ Record eager time, compilation and warmup time, and steady-state time separately
 shapes your application really uses, and look for graph breaks or recompilation. Keep the same
 evaluation, and report a slower result if your workload does not benefit.
 
-### [PyTorch 2.14 release notes](https://pytorch.org/blog/pytorch-2-14-release-blog/)
+### [PyTorch 2.15 release notes](https://pytorch.org/blog/pytorch-2-15-release-blog/)
 
-_PyTorch project_ &nbsp;·&nbsp; Official release published 2 September 2026 &nbsp;·&nbsp; 30–60
+_PyTorch Foundation_ &nbsp;·&nbsp; Official release published 28 October 2026 &nbsp;·&nbsp; 30–60
 minutes
 
-Use the release notes to pick supported compiler, hardware and distributed features for your
-environment. Separate experimental features from stable interfaces, and pin your chosen
-version. A vendor or project benchmark is a lead worth testing, not a promised speedup for your
-project.
+Check the Python, compiler and hardware sections against your project. PyTorch 2.15 requires
+Python 3.11 or newer, up to 3.15, and adds `torch.compile` support for 3.15. Use the
+[installation guide](https://docs.pytorch.org/get-started/) to select a build for your platform.
+Measure a release-note performance improvement on the model and device you actually use.
+
+### [Anatomy of a Data Pipeline in Deep Learning Training](https://arxiv.org/abs/2611.37532v1)
+
+_Jens Birk Andersen, Vivek Shah, Javier González & Pinar Tözün_ &nbsp;·&nbsp; Preprint, 27 November
+2026 &nbsp;·&nbsp; Free &nbsp;·&nbsp; 1–2 hours
+
+Read sections 4.4 and 4.6 for the worker-count and epoch-boundary measurements. The paper uses H100
+systems and several data domains. Compare its vision and language workloads to see why the
+bottleneck depends on the input pipeline. Use the [PyTorch profiler guide](https://docs.pytorch.org/tutorials/beginner/profiler.html)
+to examine your own run. Record first-batch time, steady-state throughput and host memory together.
 
 ### [Saving and loading models](https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html)
 
@@ -266,7 +281,7 @@ training progress. Add scheduler, scaler and random state when your run needs th
 preprocessing, tokeniser and configuration with the inference weights. Load only artefacts you
 trust, and follow the serialisation guidance for your installed version.
 
-### [Reproducibility notes](https://docs.pytorch.org/docs/2.14/notes/randomness.html)
+### [Reproducibility notes](https://docs.pytorch.org/docs/2.15/notes/randomness.html)
 
 _PyTorch documentation team_ &nbsp;·&nbsp; Versioned official documentation &nbsp;·&nbsp; 1 hour
 

@@ -5,14 +5,17 @@ three.**
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** Build a system that chooses a useful business action and measures its effect.
-Offer recommendation, price recommendation and churn share data and operations, but ask different
-statistical questions. Start with a transparent baseline, test a stronger model on a realistic
-split, and ask for proof before turning predictions into interventions.
+Imagine a retailer with a paid membership. Its team wants to decide which shoppers to offer free
+shipping, what price to post for an item tomorrow and which members to contact before renewal.
+All three decisions use transaction data. Each has a different comparison. A shipping offer
+has to justify its cost against sending no offer. A price change needs evidence about demand and
+margin at the proposed price. A renewal campaign needs evidence that contacting members improves
+retention enough to cover its cost.
 
-The examples use retail and subscriptions. Adapt the outcome, allowed actions, customer policies
-and economics to your domain. This is an engineering recommendation based on the research below, not
-a promise that one model wins in every company.
+Pick the decision you can define and evaluate with the data you have. Start with the existing
+policy or another simple baseline. Then test a stronger model on a split that resembles future
+use, and write down what additional evidence you would need before changing a customer's
+experience.
 
 **In this chapter:** [Plan](#your-applied-plan) &nbsp;·&nbsp;
 [Decision trees](#choose-your-ml-approach) &nbsp;·&nbsp;
@@ -98,23 +101,22 @@ improves the decision enters the production path.
 
 CatBoost's [categorical-feature support](https://catboost.ai/docs/en/features/categorical-features)
 makes it convenient for many customer tables. LightGBM is another candidate when its training,
-memory and serving behaviour suit the data. Neither wins by default, so compare on the same
-splits and cost budget. Current tabular results depend on model version and evaluation protocol.
-Compare [BeyondArena’s June 2026 benchmark](https://arxiv.org/abs/2606.30410) with the
-[September TabPFN 3.5 report](https://arxiv.org/abs/2609.17895). The second reports aggregate gains
-but does not lead everywhere across full grouped, temporal and large-data slices, and its
-group-feature protocol differs. [Chapter 3](../03-core-machine-learning/README.md) explains how to
-make the comparison match deployment.
+memory and serving behaviour suit the data. Compare them on the same splits and cost budget.
+[Chapter 3](../03-core-machine-learning/README.md) reviews the general tabular benchmarks,
+including where grouped and future-time results differ and which model versions you can run
+locally. For an intervention, the comparison also needs evidence about the actions the policy
+will take. The [reference lab](../labs/README.md) runs locally and gives you a reproducible
+starting point.
 
 The guides explain the specific conditions behind each row. Read them before choosing a library.
 
 ## How to use the newest research
 
-The research review includes sources available through **9 October 2026**. The guides include
-optional challengers: causal, generative recommendation, inventory-learning and survival foundation
-models. Being new does not make them the best starting models. Some are recent preprints or workshop
-results. Industrial engagement results also answer a different question from incremental business
-contribution.
+The **5 December 2026** update adds work on rare conversion outcomes, price experiments where
+customers wait for discounts, and survival prediction. Start with the baselines above. When a
+paper suggests a challenger, check which part of your decision its evidence can support. Ranking
+customers by an advertising response and estimating incremental contribution from an offer are
+separate comparisons.
 
 Promote a candidate only after it clears these comparisons:
 
@@ -140,11 +142,11 @@ offer response or uplift, price-dependent demand, or churn risk, survival and re
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"16px","textColor":"#17324D","primaryColor":"#F5F7FA","primaryTextColor":"#17324D","primaryBorderColor":"#8796A8","lineColor":"#718096","secondaryColor":"#EFF6FF","tertiaryColor":"#E9F6F2","clusterBkg":"#F8FAFC","clusterBorder":"#D6DEE8","edgeLabelBackground":"#FFFFFF"},"flowchart":{"htmlLabels":true,"nodeSpacing":18,"rankSpacing":28,"curve":"linear","padding":10,"subGraphTitleMargin":{"top":8,"bottom":12}}}}%%
 flowchart TB
     accTitle: Shared business ML architecture
-    accDescr: Prepare point-in-time snapshots, validate the case model, choose a permitted action, persist the assignment before execution, and join mature outcomes for monitoring and the next validated release.
+    accDescr: Prepare point-in-time snapshots, validate the case model, choose a permitted action, persist the assignment, reserve the required budget, dispatch and reconcile delivery, then join mature outcomes for monitoring and the next validated release.
     S["Point-in-time snapshots<br/>Verified training targets"]
     M["Validate case model<br/>Offers · prices · churn"]
     D["Constrained policy<br/>Include approved default"]
-    A["Record before delivery<br/>Reserve + execute once"]
+    A["Record before delivery<br/>Reserve, dispatch, reconcile"]
     F["Join mature outcomes<br/>Costs + contribution"]
     S --> M --> D --> A --> F
     F -.->|Evaluate + refresh| S

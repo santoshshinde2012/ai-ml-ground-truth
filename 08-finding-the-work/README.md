@@ -4,10 +4,15 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** The search is a process you run, not a verdict on you. Present three deep
-projects well, practise your interview stories out loud, track your numbers, and use the doors that
-are actually open. This chapter runs alongside the last two, because a search can take months and
-starting early shows you what the market wants.
+Open two vacancies you would apply for and look for a decision the team expects you to make. A
+posting that asks you to evaluate an assistant gives you a reason to show the cases where yours
+failed and how you checked the fix. A role that expects you to own a model in production gives
+you a reason to show a rollback rehearsal and the numbers from a load test. Both are easier to
+discuss when you have the evidence in front of you.
+
+Start this while you work through Chapter 6. You will have time to use what you learn from postings
+and interviews to improve your portfolio and choose a capstone. Keep a record of what you applied
+for and how each stage went so you can decide where more practice would help.
 
 **In this chapter:** [First month](#your-first-month-alongside-chapters-67) &nbsp;·&nbsp;
 [Portfolio](#presenting-your-work) &nbsp;·&nbsp; [Interviews](#the-interview-loop) &nbsp;·&nbsp;
@@ -113,12 +118,16 @@ save the business \$200k a year." What would a reviewer object to, and how would
 <summary>Hint and explained answer</summary>
 
 Ask what the baseline is and what links a prediction to money. If 6% of customers churn, predicting
-that nobody leaves is also 94% accurate, so the number says nothing on its own. The savings figure
-needs a retention effect, which a churn classifier does not estimate. A checkable version names the
-baseline, the held-out cohort and its size, a decision metric with an interval, and the evidence
-level: "On a later cohort of 2,000 customers (6% churned), precision among the 100 we can contact
-was 0.31 against 0.18 for a recency rule, with a paired bootstrap interval for the difference.
-Retrospective evidence only. Savings need the proposed randomised retention test."
+that nobody leaves is also 94% accurate. The savings figure needs evidence that contacting
+customers changes what they do. Here is a hypothetical start for the rewrite.
+
+> On a later cohort of 2,000 customers, 120 churned. The model found 31 of them among the 100
+> accounts it ranked for review. A recency rule found 18 at the same capacity. These results come
+> from historical records. Estimating savings would require a retention experiment.
+
+To judge whether the ranking improvement would hold in a new cohort, report uncertainty from the
+paired account-level results. The two counts alone do not show how many customers both policies
+found or how the difference varies across cohorts.
 
 </details>
 
@@ -193,6 +202,21 @@ product integration, retrieval, modelling, infrastructure or research.
 | LLM application engineering           | Chapter 5 held-out evaluation, failure analysis and access controls  | Explain retrieval, tool reliability and cost/quality tradeoffs       |
 | ML platform or backend engineering    | Chapter 6 release, monitoring and rollback exercise                  | Explain compatibility, freshness, retries and operational ownership  |
 
+When a hiring headline seems to contradict what you see, check what it counts. In November 2026,
+Indeed reported more US software development postings than a year earlier. LinkedIn's report on
+July–September tracked hiring from member profiles. US entry-level hiring rose for AI Engineer
+titles and fell for ML Engineer titles. In India, overall entry-level hiring fell more than hiring
+across all levels. These figures cover different roles, periods and populations.
+[Indeed’s November snapshot](https://hiringlab.indeed.com/2026/11/24/us-labor-market-snapshot-november-2026/) ·
+[LinkedIn’s November labour market update](resources/README.md#linkedin-ai-labor-market-update-november-2026)
+
+A November study used firms' software procurement cycles to estimate the effect of GitHub Copilot
+adoption. It found slower technical hiring among the firms whose adoption was brought forward by
+those reviews, concentrated in junior roles with substantial coding work. The estimate depends on
+the identification assumptions and describes those firms. For your search, inspect the work behind
+the title and collect evidence for the decisions that recur in your target postings.
+[Raymond and Dillon, November 2026 preprint](https://arxiv.org/abs/2611.31083v1)
+
 Track referrals, community contacts and targeted applications separately, and use your own funnel to
 decide where to spend time. Small counts jump around, and a low response rate can reflect fit,
 location, timing or application quality. Change one thing, then review a new batch. One rejection is
@@ -225,7 +249,7 @@ unexpected regressions with your evaluation suite.
 
 ## Resources
 
-All 12 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
+The annotated reading list is in **[resources/](resources/README.md)**.
 
 The ones to begin with:
 

@@ -4,9 +4,9 @@ Resources for [the chapter](../README.md). Use selected documentation sections t
 application within the 55-hour plan. Full courses and extra infrastructure are optional. The hours
 below are learner estimates, not provider commitments.
 
-Official guidance was checked on **9 October 2026**. Pin tool versions, record your workload and
-check current pricing before spending. Project or vendor benchmarks and feature announcements do not
-show reliability, cost or performance for your service.
+Selected serving, telemetry, reproducibility and OpenAI API references were checked on **5 December
+2026**. Pin tool versions, record your workload and check current prices before spending. Use your
+own workload to establish reliability, cost and capacity.
 
 **Browse:** [Start here](#start-here) &nbsp;·&nbsp; [Optional depth](#optional-depth) &nbsp;·&nbsp;
 [Keep for reference](#keep-for-reference)
@@ -81,10 +81,11 @@ assuming a fixed free-tier quota.
 
 _OpenTelemetry project_ &nbsp;·&nbsp; Official specification repository &nbsp;·&nbsp; 1–2 hours
 
-This repository now defines GenAI spans, metrics and events. The old OpenTelemetry `semconv/gen-ai`
-documentation page is marked moved and unmaintained. Use the repository to design interoperable
-telemetry. Pin the convention and instrumentation versions while the interfaces change. By default,
-avoid recording raw prompts or tool arguments that can contain sensitive data.
+This repository defines GenAI spans, metrics and events. Its first standalone release,
+[v0.1.0, 21 November 2026](https://github.com/open-telemetry/semantic-conventions-genai/releases/tag/v0.1.0),
+renames inference metrics and cache-usage attributes. Pin the convention and instrumentation
+versions, and verify a sample trace still feeds your dashboards and alerts after an update. Leave
+raw prompts and tool arguments out of routine telemetry, since they can contain sensitive data.
 
 ### [OpenAI — Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching)
 
@@ -99,11 +100,13 @@ application uses another API, read your provider's equivalent.
 
 _OpenAI_ &nbsp;·&nbsp; Official developer documentation &nbsp;·&nbsp; 1 hour plus measurement
 
-For supported asynchronous work, the current guide gives a 50% discount and a 24-hour completion
-window. A batch can expire with completed and unfinished requests. Reconcile output and error files
-by `custom_id`, not position, and retry only unfinished work. Measure actual turnaround. Use batch
-requests only when the product's deadline allows them. Record the model and price date in your cost
-table.
+For supported asynchronous work, the 5 December 2026 guide gives a 50% discount and a 24-hour
+completion window. A batch can expire with completed and unfinished requests. Reconcile output and
+error files by `custom_id`, and retry only unfinished work. For a long-running request with
+follow-up calls, compare the [Responses background options](https://developers.openai.com/api/docs/guides/background).
+The November 2026 public beta lists two-hour and eight-hour targets for the initial response, with
+30% and 40% discounts on supported model token rates. Check the deadline for the complete job and
+the provider’s temporary storage terms. Record the model and price date in your cost table.
 
 ## Optional depth
 
@@ -115,8 +118,9 @@ _vLLM maintainers_ &nbsp;·&nbsp; Official documentation &nbsp;·&nbsp; 2–4 ho
 
 Measure the supported model on your hardware with realistic input and output lengths. Record request
 rate, concurrency, time to first token, time per output token, end-to-end latency, errors and
-throughput at the service objective. Keep runtime settings and warmup. Peak throughput from an
-overloaded queue is not the capacity you can offer users.
+throughput at the service objective. Use `--goodput` to set the request-level latency limits in
+milliseconds. Keep runtime settings and warmup. Report requests that met your declared limits
+alongside the error rate, so the capacity claim reflects service users receive.
 
 ### [PagedAttention](https://arxiv.org/abs/2309.06180)
 
@@ -226,7 +230,7 @@ idempotency and reconciliation are still needed.
 [Chapter 9's delivery plan](../../09-business-machine-learning/delivery-plan.md) gives the
 business-action and mature-outcome gates.
 
-### [PyTorch — Reproducibility](https://docs.pytorch.org/docs/2.14/notes/randomness.html)
+### [PyTorch — Reproducibility](https://docs.pytorch.org/docs/2.15/notes/randomness.html)
 
 _PyTorch documentation team_ &nbsp;·&nbsp; Versioned official documentation &nbsp;·&nbsp; 1 hour
 
