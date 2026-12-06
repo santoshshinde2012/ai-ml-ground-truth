@@ -3,16 +3,20 @@
 **About 25 hours for the learning project.** &nbsp;·&nbsp; [Chapter 9](README.md) &nbsp;·&nbsp;
 [Index](../README.md) &nbsp;·&nbsp; [Resources](resources/README.md)
 
-**The short version.** Start with a documented churn definition, historical customer snapshots, a
-time-based backtest and logistic regression. My suggested first serious challenger is **CatBoost for
-mixed categorical customer data**, or **LightGBM when its training and serving profile suits the
-workload**. Calibrate the chosen classifier on a later, untouched cohort. Use **survival analysis**
-when follow-up is incomplete or the business needs several time horizons. To choose actions, use
-**randomised retention experiments and uplift modelling**. A model that predicts who will leave
-cannot, on its own, tell you who a discount will save.
+On Monday morning, a subscription team has time to contact only a small share of its customers.
+It asks for the accounts most likely to leave. That makes sense if the team is estimating how many
+renewals it will lose. If it wants to decide whom to offer a discount, we need to estimate how the
+offer changes renewal rates for different groups and what each additional renewal is worth.
 
-These are starting recommendations, not one model that always wins. Choose the simplest candidate
-that improves the operational metric across future cohorts and that your team can maintain. Read
+Start by defining when service ends and building a point-in-time table. Fit logistic regression
+and see how it ranks accounts on a later cohort. I would try CatBoost next when the customer table
+has many categorical fields, or LightGBM when its training and serving profile fits your workload.
+Calibrate the chosen model on separate, representative data. Survival analysis gives you another
+route when follow-up ends at different times or the team needs risks over several horizons.
+
+A randomised retention experiment can tell you whether contact changes renewals and whether the
+benefit pays for the intervention. The guide develops both the risk model and the experiment so
+you can see what each one contributes to the queue. Read
 [Chapter 3](../03-core-machine-learning/README.md) before training and
 [Chapter 6](../06-production/README.md) before connecting the result to a customer workflow.
 
@@ -441,7 +445,7 @@ Survival handles observation limits. It does not turn observational customer his
 retention experiments.
 
 <details>
-<summary id="a-current-survival-foundation-model-challenger">Optional research: a survival foundation-model challenger</summary>
+<summary id="a-current-survival-foundation-model-challenger">Optional research: survival foundation models</summary>
 
 [SurvPFN](https://arxiv.org/abs/2606.04564), revised June 2026 and accepted to the ICML 2026
 Foundation Models for Structured Data workshop, uses a NanoTabPFN-style architecture pretrained on
@@ -450,11 +454,21 @@ synthetic censored-survival tasks. Its evaluation uses cross-validation on 22 da
 censoring, so it does not settle a winner for large longitudinal CRM tables. The authors report Cox
 as best in their evaluation, with no statistically significant pairwise model differences.
 
-For a small censored dataset, you can compare it with Cox, survival forests and boosting on the
-same landmarks and future cohorts. Report horizon calibration, IPCW metrics, IBS, uncertainty,
-runtime and licence constraints. Test censoring and feature patterns unlike its prior. This is
-optional depth after the 25-hour prototype. Survival prediction still does not identify retention
-treatment effects.
+[SurvICL](https://arxiv.org/abs/2610.22242v1), an October 2026 preprint, leads Cox on the authors'
+aggregate ranking by integrated Brier score across 63 datasets held out from model development.
+Within each dataset, the comparison uses event-stratified random splits, while a renewal service
+needs a future-cohort comparison. The approach covers one event type with right censoring.
+Competing events and time-varying covariates remain extensions.
+
+[Kim, Lai and Zhang](https://arxiv.org/abs/2601.22259v3), revised in November 2026, adapt tabular
+classifiers such as TabPFN-2.5 to estimate survival at a series of time points without treating
+unknown outcomes as negatives. Their time-varying evaluation uses six benchmark datasets. The
+results concern the model versions and survival formulations they tested.
+
+For an optional comparison after the prototype, keep Cox, survival forests or boosting as the
+baseline. Evaluate the same landmarks on a later cohort and check calibration at the horizon
+you actually use, censoring assumptions, IPCW metrics, IBS and operating cost. Use the resulting
+probabilities for the prediction question. The effect of a retention action needs its own evidence.
 
 </details>
 

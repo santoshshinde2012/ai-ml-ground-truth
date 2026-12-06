@@ -5,16 +5,18 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23815936.svg)](https://doi.org/10.5281/zenodo.23815936)
 [![Buy Me a Coffee](https://img.shields.io/badge/buymeacoffee-black?style=for-the-badge&logo=buymeacoffee&logoColor=white)](https://buymeacoffee.com/santoshshin)
 
-**The short version.** Ground Truth is a practical path from shipping software to building,
-evaluating and operating ML and AI systems. Eight core chapters carry you from messy data to
-production decisions in about 450 hours. A ninth applied chapter covers **offer recommendation,
-price recommendation and churn**, with model choices and a full business decision workflow. You
-build on **one thread** — one dataset becomes one model becomes one AI product. Each chapter has
-a practical plan and a `resources` folder for deeper reading.
+Ground Truth is a practical guide for developers moving from shipping software to building,
+evaluating and running AI systems. Follow one problem domain through a data audit, a prediction
+model, a language-model feature and a production release. At each stage you make a decision and
+record the evidence behind it.
+
+Allow about 450 hours for the core study, with a job-search track you can start alongside the
+production chapter. The optional business track covers **offer recommendation, price
+recommendation and churn**. Each chapter includes a practice plan and notes on what to read next.
 
 The illustrated web edition adds worked lessons, eight interactive explanations and a reproducible
-reference lab. The [reader's guide](content/reader-guide.md) holds the original long introduction,
-learning approach, [schedule and assumptions](content/reader-guide.md#time),
+reference lab. The [reader's guide](content/reader-guide.md) explains the learning approach and the
+[schedule and assumptions](content/reader-guide.md#time), and includes a
 [glossary](content/reader-guide.md#glossary), [project ideas](content/reader-guide.md#projects) and
 [author's note](content/reader-guide.md#a-note-from-the-author).
 
@@ -36,7 +38,7 @@ learning approach, [schedule and assumptions](content/reader-guide.md#time),
 | 08 | [Finding the work](08-finding-the-work/README.md) | [Resources](08-finding-the-work/resources/README.md) |
 | 09 | [Business machine learning: offers, prices and churn](09-business-machine-learning/README.md) | [Resources](09-business-machine-learning/resources/README.md) |
 
-Follow Chapters 1–8 in order, starting the Chapter 8 job search alongside Chapter 6. Chapter 9 is
+Follow Chapters 1–7 in sequence and start the Chapter 8 job search alongside Chapter 6. Chapter 9 is
 an applied extension after Chapters 3 and 6. One case can be your Chapter 7 capstone. The
 [reader's guide](content/reader-guide.md#how-to-use) explains the full order.
 
@@ -147,8 +149,8 @@ The reading budgets are planning estimates, not measured completion times or job
 Written by **Santosh Shinde**. The [author’s note and AI-assistance disclosure](content/reader-guide.md#a-note-from-the-author)
 explain the motivation and process. Corrections backed by primary sources and reproducible
 examples are welcome (see [contributing](CONTRIBUTING.md)). To cite the book, use its DOI,
-[10.5281/zenodo.23815936](https://doi.org/10.5281/zenodo.23815936), which always points to the
-latest edition, or GitHub's "Cite this repository" button. Every edition is archived on Zenodo.
+[10.5281/zenodo.23815936](https://doi.org/10.5281/zenodo.23815936), which points to the latest
+archived edition, or GitHub's "Cite this repository" button.
 
 **Licence.** The book's text, illustrations and lab reports are released under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You may share, translate and

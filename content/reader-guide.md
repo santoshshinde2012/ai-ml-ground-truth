@@ -2,11 +2,15 @@
 
 **A working developer's path into AI and machine learning.**
 
-**The short version.** Eight core chapters take you from shipping software to shipping AI systems in
-about 450 hours. A ninth applied chapter covers **offer recommendation, price recommendation and
-churn**, with model choices and a full business decision workflow. You build on **one thread** — one
-dataset becomes one model becomes one AI product. Each chapter has a practical plan and a
-`resources` folder for deeper reading.
+Suppose a subscription team wants to know which accounts may cancel in the next 30 days. As a
+software developer, you can already build an API for a prediction. Before we wire it up, we need to
+know what counts as a cancellation, which inputs will be available at scoring time and how the
+team will use the result. Those questions shape the work in this book.
+
+We’ll follow one domain through data preparation, model evaluation, a language-model feature and
+a production release. You can use the synthetic subscription lab or bring a project of your own.
+The core study takes about 450 hours, and the optional business track applies the same reasoning to
+offers, prices and retention.
 
 ---
 
@@ -88,7 +92,8 @@ evidence is genuinely mixed, I have tried to say so rather than sound more certa
 
 ## How to read this book
 
-**Follow the core chapters in order.** Chapter 9 is an applied track after Chapters 3 and 6. Use one
+**Follow Chapters 1–7 in sequence.** Start Chapter 8 alongside Chapter 6. Chapter 9 is an applied
+track after Chapters 3 and 6. Use one
 guide as your Chapter 7 capstone, or work through all three afterwards. Everything optional is
 marked as optional. When you are unsure what to do next, do the next thing on the list. Most
 roadmaps offer a branching menu, and that turns out to be part of the problem: a long list of
@@ -111,12 +116,12 @@ learned all this.
 **Give yourself room.** The plan below assumes ten to twelve hours a week, not twenty. A slower plan
 you finish is worth more than a faster one you abandon, and there is no prize for rushing.
 
-**Find one place to ask questions.** You will get stuck, and a stuck hour with no one to ask is how
-most self-study ends. Pick one community early and use it: the
+**Find one place to ask questions.** A second reader can help you see an assumption you have been
+carrying from one attempt to the next. The
 [fast.ai forums](https://forums.fast.ai/), the
 [DataTalks.Club Slack](https://datatalks.club/slack.html), or the
-[Hugging Face forums](https://discuss.huggingface.co/) are all free, active and kind to beginners.
-Ask with what you tried and what you saw. That habit is itself a skill people hire for.
+[Hugging Face forums](https://discuss.huggingface.co/) are places to start. Share a small example
+with what you expected, what happened and what you have already checked.
 
 **When you feel lost, do this:** open the chapter you are on, find the week plan near the top, and
 do only that week's row. Use the resource list to look things up, not to hunt for a better next
@@ -128,13 +133,11 @@ hour.
 
 ## Start here: your first week
 
-If eight chapters and forty-four weeks feel like a lot, start smaller. **Week 0 is eight hours.**
-You do not need to understand machine learning yet. You need a target role, a public repo, a log
-file, and a notebook that runs. The day-by-day plan for that week is at the top of
-[Chapter 1](../01-getting-oriented/README.md).
-
-**End of week 0:** you have a public repo, a log, a role, and Colab working. Open
-[Chapter 2](../02-data-foundations/README.md) and follow **Week 1** of its plan.
+**Allow eight hours for Week 0.** Choose a target role and set up a repository and a learning log.
+A private repository is fine. Run a small Python example locally or in a notebook so you know how
+to start a fresh session and repeat it. Follow the fresh-clone check in
+[Chapter 1](../01-getting-oriented/README.md) to verify the locked install. Then open
+[Chapter 2](../02-data-foundations/README.md) and follow its Week 1 plan.
 
 ---
 
@@ -192,37 +195,41 @@ flowchart TB
 
 ## One thread through the whole book
 
-You are building one connected project. **One dataset becomes one model becomes one AI product.**
-That is an end-to-end story an interviewer can follow in five minutes.
+Choose a problem domain in Chapter 2. Keep it through Chapter 6 so each new exercise can build on
+decisions you have already made. In the subscription example, customer history can support a
+cancellation-risk model. The language-model feature draws on a different source, the support
+policy documents, to help a support agent check the current policy. Both can serve the same team and
+each needs its own evaluation.
 
 ```mermaid
 %%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial, sans-serif","fontSize":"16px","textColor":"#17324D","primaryColor":"#F5F7FA","primaryTextColor":"#17324D","primaryBorderColor":"#8796A8","lineColor":"#718096","secondaryColor":"#EFF6FF","tertiaryColor":"#E9F6F2","clusterBkg":"#F8FAFC","clusterBorder":"#D6DEE8","edgeLabelBackground":"#FFFFFF"},"flowchart":{"htmlLabels":true,"nodeSpacing":18,"rankSpacing":28,"curve":"linear","padding":10,"subGraphTitleMargin":{"top":8,"bottom":12}}}}%%
 flowchart LR
-    accTitle: One project, developed across the book
-    accDescr: Your Chapter 2 data becomes a model in Chapters 3 and 4, then an AI product in Chapters 5 and 6.
-    D["Data<br/>Ch 2"] --> M["Model<br/>Ch 3–4"] --> P["AI product<br/>Ch 5–6"]
+    accTitle: Two workflows in one domain
+    accDescr: The data contract supports the prediction model. Policy documents support the language-model feature. Both supply separate evidence to the release.
+    D["Data contract<br/>Ch 2"] --> M["Prediction model<br/>Ch 3–4"] --> P["Release<br/>Ch 6"]
+    C["Policy documents"] --> L["Language-model feature<br/>Ch 5"] --> P
     classDef data fill:#EFF6FF,stroke:#3973AC,color:#17324D,stroke-width:1.5px
     classDef model fill:#EFF2FD,stroke:#596FC2,color:#17324D,stroke-width:1.5px
     classDef decision fill:#FFF5DF,stroke:#A8751A,color:#17324D,stroke-width:1.5px
     classDef action fill:#E9F6F2,stroke:#23866E,color:#17324D,stroke-width:1.5px
     classDef neutral fill:#F5F7FA,stroke:#8796A8,color:#17324D,stroke-width:1.5px
     class D data
+    class C data
     class M model
+    class L model
     class P action
 ```
 
-_The same project grows. The table shows what each chapter adds._
-
-| Chapter | What you add to the same thread                                    | Concrete example                                                            |
-| ------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| 2       | A dataset **you found**, cleaned, with a decision log              | City parking tickets → "Which zones get the most disputes?"                 |
-| 3       | A tabular model + FastAPI on that dataset                          | Predict dispute outcome; expose `/predict`                                  |
-| 4       | Autograd and a model **you trained**, with reproducible evaluation | Small classifier or tiny LM; stay in the same domain where feasible         |
-| 5       | An LLM feature on **documents in the same world**                  | Extract fields from ticket appeal PDFs; eval suite first                    |
-| 6       | That app in Docker, CI, monitoring, cost per 1k requests           | Same app — now production-shaped                                            |
-| 7       | Go deep on **one** role; capstone extends the thread               | AI Eng: public eval of your extractor; DS: experiment memo                  |
-| 8       | Present three projects; job search runs from week 33               | README template + tracker from Chapter 8                                    |
-| 9       | Turn models into constrained decisions and close the outcome loop  | Retail/subscription: offer uplift, demand-based prices, churn and retention |
+| Chapter | What you carry forward | Subscription example |
+| ------- | ---------------------- | -------------------- |
+| 2 | Versioned data contract and split plan | Record which customer events were available at scoring time and when 30-day labels mature. |
+| 3 | Versioned model bundle and evaluation | Compare a cancellation-risk model with a baseline on the reserved cohort. Keep the result and the decision it supports. |
+| 4 | A challenger and a comparison report | Train a small network on the development rows. For a new final comparison, run both frozen candidates on a fresh common cohort. |
+| 5 | Document snapshot, retrieval or extraction workflow, and evaluation cases | Check whether answers about cancellation or refunds are supported by the applicable policy and whether the workflow abstains when evidence is missing. |
+| 6 | Release manifest, operating limits and recovery runbook | Track the score endpoint and the policy workflow separately. Rehearse recovery for a failed release. |
+| 7 | One capstone matched to your target role | Extend the policy evaluation, production service or retention experiment design. |
+| 8 | Portfolio evidence and a job-search log | Show one decision, a reproducible result and a failure you can explain. |
+| 9 | A decision brief, constraints and an experiment plan | Estimate when a retention offer is worth sending and specify how to measure the effect. |
 
 For the business cases, a connected retail or subscription thread can start with transaction and
 customer snapshots, move to demand or churn prediction, add a document feature over product or
@@ -231,8 +238,11 @@ that domain early if Chapter 9 is your goal. For intervention exercises, public 
 usually needs clearly labelled synthetic exposure and assignment data. Do not invent evidence that
 real discounts or prices caused the observed purchases.
 
-Pick a domain you care about in Chapter 2 and stay with it until Chapter 6 at least. If you change
-datasets every chapter, you will finish tired and with nothing coherent to show.
+The [reference lab](../labs/README.md#follow-the-project-through-the-book) runs the data and
+classical model stages locally. It also supplies fictional policy documents and a release
+rehearsal. You build and evaluate the neural network, language-model feature and service in their
+respective chapters. If your domain has no suitable documents, name the change of context and use
+a public set that lets you run a fair evaluation.
 
 ---
 
@@ -247,8 +257,8 @@ much, slow the chapters down rather than skipping the search.
 
 | Pace               | Hours per week                                                              | Duration                    | Suits                               |
 | ------------------ | --------------------------------------------------------------------------- | --------------------------- | ----------------------------------- |
-| Part time          | 10–12, as about 90 minutes on five weekdays plus one longer weekend session | 44 weeks, roughly 10 months | Someone with a job or a degree      |
-| Close to full time | About 25                                                                    | 18 weeks, roughly 4 months  | Someone between roles or on a break |
+| Part time          | 10–12 for core study, plus 3–4 for job search from week 33 | 44 weeks for core study | Someone with a job or a degree |
+| Close to full time | About 25 total, including job-search hours | About 20 weeks of planned work | Someone between roles or on a break |
 
 **About the hour figures.** These are your hours on each chapter, assuming you use each resource as
 described rather than finishing it end to end. Several listed courses are much longer than the
@@ -333,12 +343,12 @@ That share is of **assistant users**, not all developers. This self-selected sur
 reported practice and feelings. It does not show that assistants improve learning or independently
 measured productivity.
 
-There is now a small controlled experiment too. In a randomised trial
-[published by Anthropic](https://www.anthropic.com/research/AI-assistance-coding-skills) in January
-2026, 52 developers, mostly junior, learned an unfamiliar Python library with or without an AI
-assistant. The assistant group was not reliably faster, and scored 50% versus 67% on an immediate
-comprehension quiz. That is a reason to protect first attempts, not proof that every kind of AI
-help harms every learner.
+Shen and Tamkin's randomised trial analysed 52 Python users who were new to Trio. They worked
+with or without an AI assistant. The 23 November 2026 revision reports that the assistant group
+scored **15.4 percentage points lower** on a comprehension quiz immediately afterwards. The difference in
+completion time was statistically inconclusive. Most participants reported at least seven years
+of coding experience, so the example matters when an experienced developer learns an unfamiliar
+library too. [Corrected preprint, section 5.2.2](https://arxiv.org/abs/2601.20245v3)
 
 Other designs give different results. A
 [preprint revised on 4 October 2026](https://arxiv.org/abs/2607.08849v2) randomised AI access for
@@ -514,7 +524,8 @@ None of these are character flaws. Most are design problems with the material av
 - **Certificates** mostly signal enrolment. Audit courses free and spend the money on compute.
 - **Expensive cohort courses** are often excellent, and their authors frequently publish most of the
   same material free. Read the free version first.
-- **Buying a GPU** before exhausting free tiers is usually procrastination in physical form.
+- **Buying a GPU** can wait until a small run shows that compute is the limit and you know
+  what capacity your experiments need.
 - **Ten shallow projects** read worse than three deep ones.
 - **Code you cannot explain** is a real risk now that reviewers ask about repositories in detail.
 - **Building in public** works better in the quiet version: ship small things and write up what
@@ -539,7 +550,7 @@ genuinely disagree, and where stating both sides is more impressive than picking
 | **Can you trust a model-based judge?**                     | Ready-made metric suites let you start measuring immediately                         | Judges are useful only after error analysis has told you what to measure, and must be checked against human labels | Derive criteria from your own failures, then validate the judge                                                                                                 |
 | **Have tabular foundation models replaced boosted trees?** | Recent versions report strong aggregate benchmark results                            | Rankings change with model version, tuning and temporal/grouped deployment protocols                               | Compare trees, a suitable pretrained model and an MLP where warranted. See the version-specific evidence in [Chapter 3](../03-core-machine-learning/README.md). |
 | **Should learners use AI assistants?**                     | They can explain unfamiliar code and support realistic engineering practice          | Delegating a first attempt can bypass the understanding you meant to acquire                                       | Protect independent attempts, then use assistance deliberately. Measure what you can still explain and build yourself.                                          |
-| **Did AI cause changes in junior hiring?**                 | AI could alter which entry-level tasks employers need                                | Macroeconomics, employer mix and changing seniority requirements also affect observed postings                     | Patterns in job-ad data do not settle causation. Plan with current local requirements and your own funnel.                                                      |
+| **Did AI cause changes in junior hiring?**                 | Coding assistance can change what firms hire for                                     | Macroeconomics and employer mix also affect observed hiring                                                       | One natural experiment estimates an effect for firms whose procurement timing changed adoption. Compare that evidence with your market in [Chapter 8](../08-finding-the-work/README.md). |
 | **Is Kubernetes required?**                                | Job descriptions ask for it constantly                                               | Serverless platforms let you ship real systems without it, and the hours are better spent elsewhere                | Docker deeply, Kubernetes on the job. That is a side, and worth knowing you are taking it.                                                                      |
 
 ---
@@ -551,6 +562,21 @@ genuinely disagree, and where stating both sides is more impressive than picking
 Three kinds of information in this book age fastest: prices and free tiers, model names and
 capabilities, and salary figures. Treat any specific number as a snapshot, and check the source
 before you rely on it.
+
+### Edition 2026.12.1 · 5 December 2026
+
+The chapter openings now start with the decisions you’ll make in practice. The reader’s guide
+follows a subscription example and names the evidence each chapter hands to the next. Chapters 3
+and 4 explain how to compare a new challenger after the original test results are known. Week 0
+supports both local and notebook setups, and the schedule accounts for the hours spent on the
+parallel job search. The PDF has bookmarks and links to the published site. The EPUB includes
+reader-compatible images of the web diagrams.
+
+The research update checks selected papers, benchmark results and tool documentation through
+5 December 2026. It includes the corrected coding-assistant study, late-November hiring evidence,
+new comparisons for tabular models and language-model evaluation, and studies that clarify how to
+test offers, prices and churn decisions. The resource notes say where a result came from and which
+decision it can support.
 
 ### The illustrated edition — 30 October 2026
 

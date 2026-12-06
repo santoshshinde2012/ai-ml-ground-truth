@@ -67,8 +67,8 @@ _Wes McKinney_ &nbsp;·&nbsp; Book &nbsp;·&nbsp; Free &nbsp;·&nbsp; 40–60 ho
 
 The pandas creator's open-access book. Read chapters 4–8 and 10 for arrays, loading, cleaning, joins
 and aggregation, and use it for judgement as well as API examples. The third edition predates pandas
-3.0, so read current migration guides alongside it. Its chained assignments need fixing, but an
-operation using `inplace=True` is not necessarily broken or obsolete.
+3.0, so read current migration guides alongside it. Rewrite chained assignments using `.loc`, and
+check whether pandas 3.1 deprecates `inplace` for any methods the examples use.
 
 > **Worth knowing.** Some patterns it teaches now raise errors or behave differently in pandas 3.0.
 > Read it alongside the pandas 3.0 migration guide.
@@ -323,9 +323,11 @@ elsewhere, and keep a documented local CPU route for this chapter.
 _pandas core development team_ &nbsp;·&nbsp; Documentation &nbsp;·&nbsp; Free &nbsp;·&nbsp; 1 hour
 
 Copy-on-Write is the only mode in pandas 3.0. A chained update cannot change the original frame, so
-use a single `.loc[...] = ...` assignment. Supported `inplace` operations still exist, but an
-in-place update to a selected temporary column cannot update its parent. Read the examples and test
-the result you intend. Many mutations remain valid, and not every message is a raised exception.
+use a single `.loc[...] = ...` assignment.
+[pandas 3.1, released 22 October 2026](https://pandas.pydata.org/pandas-docs/stable/whatsnew/v3.1.0.html#deprecated-inplace-keyword-for-various-methods),
+deprecates `inplace` for several methods that produce a new object. Assign the result of
+`dropna()` or `reset_index()` explicitly and test the result. Methods that can update their
+underlying values, including `fillna` and `replace`, still accept the argument.
 
 ### [pandas 3.0 string migration guide](https://pandas.pydata.org/docs/user_guide/migration-3-strings.html)
 

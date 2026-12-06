@@ -4,9 +4,14 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** Choose a target role, a weekly time budget and a working Python environment.
-Start on your own CPU or a free notebook service. You finish with a repository another person can
-run, and no hardware to buy.
+Start by comparing two roles you would actually apply for. One vacancy might ask you to evaluate a
+document assistant, while another asks you to keep its training data and serving pipeline reliable.
+The job titles may look similar, but the work tells you which skills to practise first. Pick one
+target and decide how many hours you can give it each week.
+
+Then set up the Python project you will use in Chapter 2. A CPU is enough for this week. By the
+end, you should be able to take a fresh clone, install from the lockfile and run the same import
+check you ran on your own machine.
 
 **In this chapter:** [Plan](#your-week-0-plan) &nbsp;·&nbsp; [Learn](#what-to-learn) &nbsp;·&nbsp;
 [Build](#what-to-build) &nbsp;·&nbsp; [Completion](#before-you-move-on) &nbsp;·&nbsp;
@@ -21,9 +26,9 @@ About eight hours. Do the days in order, and finish every step that ends in a co
 | Day | Hours | Do this                                                                                                                                                                          | Done when                                                                           |
 | --- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | 1   | 2     | Read "Pick one target role" below. Write your choice, one non-salary reason and a weekly study budget in README.                                                                 | Role, weekly hours and study sessions are written down                              |
-| 2   | 2     | Run the uv commands below. Commit the project and push to a repo.                                                                                                                | Fresh clone passes the locked install and import check below                        |
+| 2   | 2     | Run the uv commands below and commit the project. Check a fresh clone from a local or hosted repository.                                                                        | Fresh clone passes the locked install and import check below                        |
 | 3   | 1     | Create `LOG.md`. Add today's line (see What to build).                                                                                                                           | First log entry exists                                                              |
-| 4   | 1     | Open Google Colab. Run `import pandas as pd; print(pd.__version__)`. Try switching to a GPU runtime.                                                                             | Notebook runs; CPU is fine today                                                    |
+| 4   | 1     | Open JupyterLab locally or use a hosted notebook. Run `import pandas as pd; print(pd.__version__)`.                                                                            | Notebook runs on CPU                                                                |
 | 5   | 2     | Read Eugene Yan's interview article (linked in Resources) and note the two skills in bold. Check five current job descriptions in your target market and skim the compute table. | Role choice matches real requirements. You have a CPU plan and an optional GPU plan |
 
 ---
@@ -93,7 +98,7 @@ current documentation.
 
   ```bash
   uv python install 3.14
-  uv init --python 3.14 my-learning-repo
+  uv init --package --python 3.14 my-learning-repo
   cd my-learning-repo
   uv add pandas numpy jupyterlab
   ```
@@ -112,20 +117,26 @@ current documentation.
   [locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/). A lock does not pin your
   data, GPU driver or every hardware-dependent result.
 
-  Two details trip people up. Since uv 0.12, `uv init` creates a small package under `src/`, which
-  suits the tested cleaning functions you write in Chapter 2. Add `--no-package` if you want the
-  older single-file layout. For the Python version, pick the newest one that PyTorch, the
-  deep-learning library you meet in Chapter 4, has ready-built packages for. In September 2026 that
-  is 3.14, as the official
-  [PyTorch installation guide](https://pytorch.org/get-started/locally/) shows. If a needed library
-  lacks a compatible wheel, choose a supported Python version and regenerate the lock on purpose.
+  The `--package` option creates a small package under `src/`, where Chapter 2 puts its tested
+  cleaning functions. uv 0.12 made this the default for applications. Keep the flag to make the
+  intended layout explicit. [uv's project creation guide](https://docs.astral.sh/uv/concepts/projects/init/)
+
+  Python 3.14 is the book's shared setup. PyTorch 2.15, released in October 2026, also supports
+  Python 3.15, including `torch.compile`. Before changing Python, check that the libraries you need
+  provide ready-built packages for your system and accelerator, then regenerate and test the lock.
+  The standalone reference lab needs only Python 3.10 or later.
+  [PyTorch 2.15 release notes](https://pytorch.org/blog/pytorch-2-15-release-blog/) ·
+  [Installation and platform support](https://docs.pytorch.org/get-started/)
 
 - **pandas 3.0 changed some defaults.** Copy-on-Write is now the only mode, so chained assignment
   cannot update the original dataframe. Use a single `.loc[...] = ...` assignment. Text columns also
-  default to a string dtype. Some operations still support `inplace=True`, so seeing it does not
-  date a tutorial. Check the
-  [pandas migration guide](https://pandas.pydata.org/docs/user_guide/copy_on_write.html). NumPy's
-  old aliases such as `np.int`, `np.float` and `np.object` expired in
+  default to a string dtype. In pandas 3.1, `inplace=True` was deprecated for methods including
+  `drop` and `dropna`. Assign the returned dataframe, as in `df = df.dropna()`. `fillna` and
+  `replace` still support the argument.
+  [Copy-on-Write guide](https://pandas.pydata.org/docs/user_guide/copy_on_write.html) ·
+  [pandas 3.1 release notes](https://pandas.pydata.org/pandas-docs/stable/whatsnew/v3.1.0.html)
+
+  NumPy's old aliases such as `np.int`, `np.float` and `np.object` expired in
   [1.24](https://numpy.org/doc/2.3/release/1.24.0-notes.html). NumPy
   [2.0 reintroduced `np.bool`](https://numpy.org/doc/stable/release/2.0.0-notes.html) with boolean
   dtype semantics. Use explicit dtypes when precision matters.
@@ -158,7 +169,7 @@ so it can resume. Official compute links are in this chapter's resources.
 
 ## Resources
 
-All 13 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
+The annotated reading list is in **[resources/](resources/README.md)**.
 
 The ones to begin with:
 
@@ -166,16 +177,17 @@ The ones to begin with:
   Eugene Yan. A free article, 1 hour. The hiring rubric this book is built around.
 - [The Rise of the AI Engineer](https://www.latent.space/p/ai-engineer) — Shawn "swyx" Wang. A free
   article, 1 hour. The essay that first framed the role. Compare it with current vacancies.
-- [AI and Job Postings: From Destruction to Creation?](https://hiringlab.indeed.com/2026/07/08/ai-and-job-postings-from-destruction-to-creation/)
-  — Guillermo Gallacher. A free article, under an hour. Realistic expectations about the junior
-  market.
+- [2026 Q3 US Tech Labor Market Update](https://hiringlab.indeed.com/2026/11/12/2026-q3-us-tech-labor-market-update/)
+  — Daniel Culbertson. Compare recent growth with the pre-pandemic baseline, then check actual
+  vacancies for your location and level.
 - [Teach Yourself Programming in Ten Years](https://www.norvig.com/21-days.html) — Peter Norvig. A
   free article, under an hour. The antidote to "AI engineer in 30 days".
 
 ## What to build
 
-Create your learning repository, add a `LOG.md`, make your first commit, and push it. Public is
-better, even this early. One line per session is enough:
+Create your learning repository, add a `LOG.md` and make your first commit. You can keep the
+repository local, use a private remote or publish it when there is something you can share. One
+line per session is enough:
 
 ```markdown
 2026-10-09 · 2h · Created repo with uv; CPU notebook runs · Broke: selected wrong kernel

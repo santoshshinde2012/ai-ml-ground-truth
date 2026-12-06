@@ -240,11 +240,15 @@ export async function getReadingPages() {
   return /** @type {Promise<import('./types').BookPage[]>} */ (readingCache.get(key));
 }
 
-export function printContent(html, slug) {
+export function printContent(html, slug, siteOrigin = '') {
   const prefix = `p-${slug.replaceAll('/', '-')}-`;
   return html
     .replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}${id}"`)
-    .replace(/href="#([^"]+)"/g, (_, id) => `href="#${prefix}${id}"`);
+    .replace(/href="#([^"]+)"/g, (_, id) => `href="#${prefix}${id}"`)
+    .replace(
+      /(\s)href="(\/(?!\/)[^"]*)"/g,
+      (_, space, href) => `${space}href="${siteOrigin}${href}"`,
+    );
 }
 
 /** @param {import('./types').BookPage[]} pages */

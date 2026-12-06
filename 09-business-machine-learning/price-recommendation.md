@@ -3,14 +3,17 @@
 **About 25 hours for the learning project.** &nbsp;·&nbsp; [Chapter 9](README.md) &nbsp;·&nbsp;
 [Index](../README.md) &nbsp;·&nbsp; [Resources](resources/README.md)
 
-**The short version.** Start with an interpretable demand model, compare it with a boosted tree, and
-choose among prices the business has approved. The hard part is estimating demand **if you changed
-the price**. Accurately predicting past prices or sales does not, by itself, answer that question.
+Suppose a retailer sold every unit of an item at today's posted price. The sales total gives us a
+lower bound on demand because stock ran out. Tomorrow's decision needs an estimate of how many
+units shoppers would buy at each approved price and how much contribution those sales would leave
+after costs. That requires price and availability records as well as sales.
 
-My suggested first approach is a **log-price Poisson or negative-binomial GLM**, then a **CatBoost
-or LightGBM demand challenger**, with a separate **constrained profit optimiser**. This is a
-practical starting point, not a universal ranking. Your evidence for price effects, available price
-variation, demand volume and operational constraints decide which model you can safely use.
+Start with the current price policy as a baseline. Where there is enough usable price variation,
+I would fit a **Poisson or negative-binomial demand model with log price**, then compare it with
+one **CatBoost or LightGBM** candidate on a future period. Keep the **profit optimiser** separate so
+you can test the demand estimates and pricing rules independently. Consider only approved prices
+supported by the evidence, and keep the approved fallback available when the data cannot support
+a change.
 
 **In this guide:** [Data contract](#2-build-a-table-of-opportunities-including-non-purchases) ·
 [Model choice](#model-selection-decision-tree) ·
@@ -750,6 +753,16 @@ interference: store, market or category clusters may work better than randomisin
 time switchbacks fit, randomise the blocks and allow for carryover, washout and replenishment
 cycles. [Bojinov, Simchi-Levi and Zhao](https://arxiv.org/abs/2009.00148) study switchback design
 under carryover assumptions. Simply alternating prices by day is not a valid randomised design.
+
+Suppose customers know a discount is likely to return. Some wait, so a low-price block can pick
+up purchases deferred from the preceding block. In
+[Wu and colleagues' price switchback study](https://arxiv.org/abs/2410.14904v2), revised in
+October 2026, two price levels cannot identify demand sensitivity near the current price in their
+single-product model with unlimited supply and forward-looking buyers. The authors propose a
+three-price design and a specific estimator under those assumptions. Before designing your test,
+decide whether you need the effect of a lasting price change or the effect of a repeating promotion
+schedule. Record prior prices and check whether purchases move between blocks when the schedule
+changes.
 
 Write a pre-experiment memo covering the action grid, allocation unit, primary profit metric,
 minimum detectable effect, number of independent clusters or blocks, duration, return-maturity

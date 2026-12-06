@@ -4,14 +4,16 @@
 
 [Book index](../README.md) &nbsp;·&nbsp; [Chapter resources](resources/README.md)
 
-**The short version.** Build a tiny autograd engine, learn an explicit PyTorch training loop, debug
-a model that fails to learn, and implement attention. Finish with a trained model, a fair evaluation
-and a measured quality, memory and runtime trade-off. Modern tools speed this up, but you still
-need to understand the data, gradients and evaluation.
+Would a small neural network help with the subscription model from Chapter 3? The tabular model
+gives us something concrete to compare against. Before we decide whether to keep the network, we
+need to know whether training worked, how much memory and time it took, and how the two models
+perform on the same cases.
 
-**Same thread, new skill.** You already know tabular ML from Chapter 3. Here you learn _how neural
-nets learn_ — the machinery behind LLMs. The first build option below keeps your Chapter 3 data,
-split and baseline.
+We’ll start with a tiny autograd engine so you can follow a gradient through one calculation. Then
+you’ll write the PyTorch training loop, debug a run and implement attention. For your own build,
+you can train a challenger on the Chapter 3 features and use fresh evaluation rows to measure
+what the change buys you. If your question suits images or text, the other build options give you
+room to work with those inputs.
 
 **In this chapter:** [Plan](#your-nine-week-plan) &nbsp;·&nbsp; [Learn](#what-to-learn)
 &nbsp;·&nbsp; [Build](#what-to-build) &nbsp;·&nbsp; [Completion](#before-you-move-on) &nbsp;·&nbsp;
@@ -34,7 +36,7 @@ About ten hours a week. Start with Karpathy, or with fast.ai lessons 1–3 if yo
 | 19   | Attention intuition     | Karpathy build-GPT video; type along                                                                                  | Can draw the attention block                                    |
 | 20   | Tokeniser               | Karpathy tokeniser video; byte-level on small corpus                                                                  | Encode/decode round-trip works                                  |
 | 21   | Your model + efficiency | Pick capstone; profile eager training; save and resume a full checkpoint; try one supported precision/compile setting | Config reproduces the run and the bottleneck is measured        |
-| 22   | Ablation + deploy       | Report quality, memory and runtime; include failed runs; finish demo                                                  | Untouched test, checkpoint replay and honest ablation in README |
+| 22   | Ablation + deploy       | Report quality, memory and runtime; include failed runs; finish demo                                                  | Comparison, evidence limits and checkpoint replay in README     |
 
 ---
 
@@ -65,10 +67,11 @@ framework later when a project or team needs one. Keras supports custom PyTorch 
 still lets you learn the loop. JAX is useful beyond very large training runs too. The point is a
 consistent first project.
 
-The official [PyTorch 2.14 release](https://pytorch.org/blog/pytorch-2-14-release-blog/), published
-2 September 2026, adds compiler, hardware and distributed-runtime work. Pin a supported release and
-use its docs. A release-note speedup on one kernel or device does not predict your model's
-end-to-end speed. Several new features are marked experimental.
+[PyTorch 2.15](https://pytorch.org/blog/pytorch-2-15-release-blog/) was released on 28 October
+2026. It supports Python 3.11 through 3.15 and adds `torch.compile` support for 3.15. Use the
+Python version from your Chapter 1 project and check the installation options for your operating
+system and device. Pin a supported PyTorch build and run an eager baseline before you try a new
+compiler or accelerator setting.
 
 ## What to learn
 
@@ -142,7 +145,7 @@ shows separate training and evaluation loops.
 Check the loss contract too. For ordinary multiclass classification, pass unnormalised logits to
 `CrossEntropyLoss`, with class-index targets of the expected shape and dtype. Applying softmax first
 changes the objective. Use valid probability targets only when the task calls for them. The
-[loss documentation](https://docs.pytorch.org/docs/2.14/generated/torch.nn.CrossEntropyLoss.html)
+[loss documentation](https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html)
 also explains ignored targets and reduction. For epoch loss, sum the loss numerator and its
 intended denominator across batches, then divide. A plain average of batch means can overweight a
 short last batch or a sequence with few supervised tokens.
@@ -202,7 +205,7 @@ whether to keep the pretrained running statistics or adapt them on training data
 return the relevant backbone modules to evaluation mode after each outer `model.train()` call,
 leaving the new head in training mode. Record the choice, and keep validation data out of
 statistics updates.
-[PyTorch's BatchNorm documentation](https://docs.pytorch.org/docs/2.14/generated/torch.nn.BatchNorm2d.html)
+[PyTorch's BatchNorm documentation](https://docs.pytorch.org/docs/2.15/generated/torch.nn.BatchNorm2d.html)
 describes running statistics. Evaluation mode and gradient freezing are separate controls.
 
 **Attention, built by hand.** Follow Karpathy's
@@ -221,6 +224,14 @@ products growing with head dimension and over-concentrating the softmax. Learned
 meet those assumptions exactly, so this explains the scale rather than proving exact normalisation
 for every trained head. Apply a causal mask before softmax, so a masked future token gets no
 attention weight, however large its unmasked score.
+
+When comparing attention implementations, measure a supported exact-softmax baseline before
+trying an approximation. In
+[The Kernel Reality Check](https://arxiv.org/abs/2611.22947v1), accepted at NeurIPS 2026,
+FlashAttention was faster and used less memory than the tested kernelized methods in the
+authors’ GPT-2 and vision-transformer training runs on an A100. Some approximations used less
+memory for autoregressive generation. Choose the sequence lengths you expect to use and measure
+training and inference separately.
 
 To test causal masking, change a future token and check earlier logits stay the same within
 numerical tolerance, in evaluation mode. Shift targets correctly for next-token prediction, checking
@@ -256,8 +267,16 @@ memory, examples or tokens per second, and the same validation metric as the eag
 or less stable result is still a useful experiment
 ([official compile tutorial](https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html)).
 
-**Where recent research fits.** The material below was checked on 9 October 2026. It is
-orientation and optional depth within the 90 hours. Reproducing a frontier model is extra work.
+**Measure the wait for data as well as the model.** If the accelerator sits idle between batches,
+measure the wait for the next batch and the time spent on training steps. More loader workers can
+use more host memory after throughput stops improving. In
+[Andersen and colleagues’ November 2026 preprint](https://arxiv.org/abs/2611.37532v1), that happened
+in a ResNet-50 run on ImageNet using JPEG inputs. Their language-model runs were bottlenecked by
+compute. Try a small worker-count sweep on your own input pipeline. Keep batch size fixed and
+record throughput, peak host memory and the time to the first batch of an epoch.
+
+**Where recent research fits.** These examples are optional depth within the 90 hours.
+Reproducing a frontier model is extra work.
 
 | Source and evidence                                                                                                                                                     | What to learn                                                                                                 | Bounded exercise                                                                                                                                      |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -275,7 +294,7 @@ The primary papers and current implementation guides are in the resource list.
 
 ## Resources
 
-All 30 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
+All 31 resources for this chapter, with notes on each, are in **[resources/](resources/README.md)**.
 The main path uses selected sections, so the full-course hour estimates are not extra work.
 
 The ones to begin with:
@@ -294,10 +313,14 @@ The ones to begin with:
 **A model you trained yourself,** with an honest ablation — retraining with one component removed
 or swapped at a time, to measure what each one contributes. Pick one:
 
-- **Same thread:** a small network on your Chapter 3 features, in raw PyTorch. Tune on the same
-  training and validation data, then compare once on the same test with your Chapter 3 baseline and
-  boosted tree. Losing to the trees is worth reporting. The
-  [reference lab](../labs/README.md#follow-the-project-through-the-book) sets up the same experiment
+- **Same thread.** Train a small network on your Chapter 3 features in raw PyTorch. Reuse the
+  training and model-selection rows. Freeze the network and the comparison criteria before scoring
+  it alongside the saved baseline and any chosen challenger on the same fresh confirmation rows. Use the
+  cohort you reserved in Chapter 3 or collect new data with the same feature, eligibility and label
+  rules. If you only have the test set whose results you already saw, describe the comparison as
+  exploratory and record what independent evidence you would need. The
+  [reference lab](../labs/README.md#follow-the-project-through-the-book) provides synthetic features
+  and a baseline for practising the comparison.
 - A classifier on 200-plus photos **you took**, in raw PyTorch, deployed as a small demo
 - A character-level language model on a corpus that means something to you, with the modern
   architecture pieces swapped in one at a time
@@ -310,11 +333,12 @@ progress. Save preprocessing and tokeniser versions too. Resuming mid-epoch can 
 sampler or data-loader position. Practise resuming from it. To judge whether an
 ablation helped, record how results vary across repeated runs. A seed does not guarantee identical
 results across releases or devices
-([PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.14/notes/randomness.html)).
+([PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.15/notes/randomness.html)).
 
-Keep a final test untouched until model selection is done. Include a real ablation, failed runs,
-one diagnosed failure, and a demo with its inference settings recorded. If hosting is unavailable,
-a reproducible local demo is fine, but do not present a screenshot as a live service.
+Run ablations on development data. For an independent performance claim, open the final test after
+you finish model selection. Report what you observed, including a network that loses to the trees,
+and state which data support the comparison. Include failed runs, one diagnosed failure and a demo
+with its inference settings. If hosting is unavailable, provide a reproducible local demo.
 
 The ablation is where most of the value sits. A table showing that one change mattered and three
 were within noise, with wall-clock times alongside, says more about you than a good final number.

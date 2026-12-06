@@ -36,6 +36,7 @@ try {
     [
       ...chromeArguments(profile),
       '--no-pdf-header-footer',
+      '--generate-pdf-document-outline',
       // Diagrams render in the browser; allow them to finish before printing.
       '--virtual-time-budget=30000',
       `--print-to-pdf=${output}`,

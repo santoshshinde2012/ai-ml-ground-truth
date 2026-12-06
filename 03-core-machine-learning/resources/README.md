@@ -58,6 +58,12 @@ Fit preprocessing within training folds, and learn how seeds and estimator state
 fits. Pair it with the chapter's availability-time and label-maturity checks. A pipeline cannot
 repair a feature that was already extracted from the future.
 
+[Draoui and colleagues’ study of public notebooks](https://doi.org/10.1016/j.infsof.2026.108336)
+appears in the December 2026 issue of _Information and Software Technology_. Use its examples
+of encoding, imputation, scaling and vectorisation to choose a preprocessing step to audit. The
+[replication package](https://github.com/smilevo/data-leakage-manifestation) includes annotated
+training and test instances. The sample illustrates implementation mistakes in public notebooks.
+
 ### [scikit-learn User Guide — Model Selection and Evaluation](https://scikit-learn.org/stable/user_guide.html)
 
 _scikit-learn core developers_ &nbsp;·&nbsp; Documentation &nbsp;·&nbsp; Free &nbsp;·&nbsp; 10–15
@@ -377,17 +383,16 @@ your ISL reading rather than treating it as a separate course.
 > **Worth knowing.** Check current platform access to lectures, labs and graded material. If course
 > access is limited, the authors' free book is a dependable reading route.
 
-### [TabPFN-3.5: Technical Report](https://arxiv.org/abs/2609.17895)
+### [TabPFN-3.5: Technical Report](https://arxiv.org/abs/2609.17895v4)
 
-_Benjamin Jäger, Nick Erickson, Léo Grinsztajn, Frank Hutter et al._ &nbsp;·&nbsp; Paper
+_Benjamin Jäger and colleagues_ &nbsp;·&nbsp; Developer preprint, revised 26 November 2026
 &nbsp;·&nbsp; Free &nbsp;·&nbsp; 2–3 hours
 
-A developer-authored September 2026 preprint. Read the benchmark protocol and regime breakdown, not
-just the overall ranking. Tuned/ensembled MLPs keep the lead on the full grouped, temporal and large
-BeyondArena slices, and the group-ID protocol differs from the original benchmark. If its inference
-budget fits, compare one fixed checkpoint against your baseline. A supported maximum row count does
-not show acceptable memory or serving latency. Headline family rankings mix hosted Thinking and
-released-checkpoint variants, so reproduce the variant you plan to use.
+Read the setup and results for the data regime that matches yours. Tuned and ensembled MLPs lead its
+full grouped, temporal and large BeyondArena slices. The group-ID protocol differs from the
+original benchmark. The report compares different variants, including the hosted Thinking system
+and the released checkpoint. If you test it, name the variant and measure latency and memory on
+your actual table.
 
 > **Worth knowing.** The [official repository](https://github.com/PriorLabs/TabPFN) separates code
 > and checkpoint licences and describes the first-use licence/account flow. Check the selected
@@ -400,6 +405,18 @@ resamples training data after a stratified split and duplicates rare test classe
 examples. The paper's sections describe the split differently. Pin the code and protocol before
 reproducing it. The reported gains concern the older models it tested, not TabPFN-3.5 or
 unrestricted business drift.
+
+### [TabPFN-4: The next step for predictive intelligence](https://priorlabs.ai/technical-reports/tabpfn-4-preview)
+
+_Prior Labs_ &nbsp;·&nbsp; Developer preview, 19 November 2026 &nbsp;·&nbsp; Free to read
+&nbsp;·&nbsp; about 1 hour
+
+Read how the preview handles group IDs and check which runtimes were measured and which were
+extrapolated. The 10-million-row scaling exercise uses a synthetic table and specified GPU.
+For a hosted comparison, see the [December Core2k run](https://github.com/autogluon/tabarena/pull/768).
+It records the variant, effort budget, API version and timings that include the network. Check the
+[1 December release announcement](https://priorlabs.ai/blog-posts/tabpfn-4) for how to access the
+model. Choose a local candidate when your labelled context must stay on your machine.
 
 ### [Tabular Foundation Models: A short and opinionated guide](https://tabularfoundationmodels.com/)
 
@@ -543,21 +560,22 @@ Compare random splitting with a time backtest, and build lags without importing 
 observations. Adapt the horizon and feature windows to demand. A batch of one-step predictions using
 updated observations is a different task from issuing the whole future horizon at one origin.
 
-### [Beyond IID: How General Are Tabular Foundation Models, Really?](https://arxiv.org/abs/2606.30410)
+### [Beyond IID: How General Are Tabular Foundation Models, Really?](https://arxiv.org/abs/2606.30410v2)
 
-_Lennart Purucker and collaborators_ &nbsp;·&nbsp; Benchmark preprint, June 2026 &nbsp;·&nbsp; Free
-&nbsp;·&nbsp; 2–3 hours
+_Lennart Purucker and collaborators_ &nbsp;·&nbsp; NeurIPS 2026 benchmark paper, revised 30 October
+2026 &nbsp;·&nbsp; Free &nbsp;·&nbsp; 2–3 hours
 
-BeyondArena tests grouped, temporal, large and wide settings, not only small IID tables. Read the
-split construction, tuning budgets and model versions in the
-[full paper](https://arxiv.org/html/2606.30410v1). Its original comparisons include TabPFN-2.6 and
-TabICLv2. Later checkpoints need a new comparison. Borrow its deployment questions, then set a
-feasible and consistent compute budget for your project.
+BeyondArena tests grouped, temporal, large and wide settings alongside small IID tables. Read the
+split construction and tuning budgets in the [revised paper](https://arxiv.org/html/2606.30410v2).
+Check which models ran on each subset. Its large-table analysis excludes TabPFN-2.6 and TabDPT
+where the overall comparison used a default random-forest score in place of a missing result.
+Use the experiment to choose your split and evaluation budget, then compare the versions you can
+actually serve. See the [conference listing](https://neurips.cc/virtual/2026/poster/139490).
 
-### [TabICLv2: A better, faster, scalable, and open tabular foundation model](https://arxiv.org/abs/2602.11139)
+### [TabICLv2: A better, faster, scalable, and open tabular foundation model](https://proceedings.mlr.press/v306/qu26a.html)
 
-_Jingang Qu, David Holzmüller, Gaël Varoquaux & Marine Le Morvan_ &nbsp;·&nbsp; ICML 2026 paper,
-revised September 2026 &nbsp;·&nbsp; Free &nbsp;·&nbsp; 2–3 hours
+_Jingang Qu, David Holzmüller, Gaël Varoquaux & Marine Le Morvan_ &nbsp;·&nbsp; ICML 2026
+proceedings paper &nbsp;·&nbsp; Free &nbsp;·&nbsp; 2–3 hours
 
 A classification/regression challenger using pretrained in-context learning. The
 [official implementation](https://github.com/soda-inria/tabicl) provides Python estimators, and the
